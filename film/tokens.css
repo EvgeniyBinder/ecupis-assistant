@@ -1,0 +1,134 @@
+/* Дизайн-токены фильма «Помощник ЕЦУПИС» — единственный источник цветов, шрифта, сетки, глубины и движения.
+   Планка: продуктовый ролик большой дизайн-команды. Правила применения — docs/orca/design-F-film.md,
+   раздел «Планка: большая дизайн-команда». Значения не дублировать в других файлах: только var(--…). */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block; /* в режиме record кадр не рисуется запасным шрифтом */
+}
+
+:root {
+  /* Холст и сетка: 1920×1080, 12 колонок, поля 120/96, межколонник 24 → колонка ≈ 118 px */
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+  --margin-x: 120px;
+  --margin-y: 96px;
+  --gutter: 24px;
+  --col: calc((var(--canvas-w) - 2 * var(--margin-x) - 11 * var(--gutter)) / 12);
+
+  /* Цвет: доминирует тёмная зелень (≈70 %), текст (≈20 %), один акцент на сцену (≈10 %) */
+  --bg-0: #040d09;
+  --bg-1: #06140e;
+  --surface-1: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --text-hi: #f3f6f4;
+  --text-mid: #a7b8af;
+  --text-low: #6e8379;
+  --mint: #45d49b;          /* решение, «как мы это закрываем» */
+  --mint-deep: #1f9e6c;
+  --mint-glow: rgba(69, 212, 155, 0.18);
+  --amber: #ffb547;         /* проблема, риск */
+  --amber-glow: rgba(255, 181, 71, 0.16);
+  --red: #ff6363;           /* только «зависло» и мошенничество, точечно */
+  --red-glow: rgba(255, 99, 99, 0.18);
+  --label-confirmed: var(--mint);
+  --label-industry: var(--amber);
+  --label-estimate: #9aa7a1;
+
+  /* Шрифт: Inter с оптическими размерами; цифры табличные */
+  --font: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --fs-display-xl: 168px; --lh-display-xl: 0.92; --ls-display-xl: -0.045em;
+  --fs-display: 120px;    --lh-display: 0.98;    --ls-display: -0.04em;
+  --fs-h1: 88px;          --lh-h1: 1.04;         --ls-h1: -0.032em;
+  --fs-h2: 64px;          --lh-h2: 1.08;         --ls-h2: -0.025em;
+  --fs-title: 44px;       --lh-title: 1.18;      --ls-title: -0.015em;
+  --fs-body: 34px;        --lh-body: 1.38;       --ls-body: -0.006em;
+  --fs-caption: 26px;     --lh-caption: 1.35;    --ls-caption: 0em;
+  --fs-micro: 22px;       --lh-micro: 1.3;       --ls-micro: 0.005em;
+  --fs-eyebrow: 22px;     --ls-eyebrow: 0.18em;  /* метка главы: заглавные, --w-semibold */
+  --w-regular: 420;
+  --w-medium: 520;
+  --w-semibold: 620;
+  --w-bold: 720;
+  --w-black: 820;
+
+  /* Отступы: шаг 8 */
+  --s-1: 8px;  --s-2: 16px; --s-3: 24px; --s-4: 32px;
+  --s-5: 48px; --s-6: 64px; --s-7: 96px; --s-8: 128px;
+
+  /* Скругления и глубина */
+  --r-1: 12px;
+  --r-2: 20px;
+  --r-3: 32px;
+  --r-device: 64px;
+  --r-pill: 999px;
+  --shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-2: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 80px rgba(0, 0, 0, 0.55);
+  --shadow-device: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 50px 140px rgba(0, 0, 0, 0.6), 0 20px 40px rgba(0, 0, 0, 0.35);
+
+  /* Движение */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* появление: быстрый старт, мягкая посадка */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* камера, перестройки */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --d-fast: 240ms;
+  --d-base: 480ms;
+  --d-slow: 800ms;
+  --d-camera: 1600ms;
+  --stagger: 70ms;
+  --rise: 28px;
+}
+
+/* Базовая типографика: применять к корню фильма */
+.film-root {
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-weight: var(--w-regular);
+  color: var(--text-hi);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.film-root h1, .film-root h2, .film-root .headline { text-wrap: balance; }
+.film-root p, .film-root .body { text-wrap: pretty; }
+.film-root .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* Компонентные токены плеера F2b (дописаны в конец, базовые значения выше не менялись). */
+:root {
+  --icon-box: 80px;             /* круг иконки 72–88 px */
+  --icon-box-sm: 72px;
+  --icon-size: 40px;            /* Lucide 32–48 px, stroke-width 1.75 */
+  --icon-stroke: 1.75;
+  --giant-num: calc(var(--fs-display-xl) * 2); /* 336 px: цифры глав 01–06 */
+  --giant-num-opacity: 0.07;
+  --glow-size: 800px;           /* радиальное свечение 600–900 px */
+  --glow-opacity: 0.16;         /* 12–18 % */
+  --grain-opacity: 0.035;       /* зерно плёнки 3–4 % */
+  --ui-phone-h: 740px;          /* экран телефона; с рамкой 764 px (>= 70 % кадра) */
+  --ui-phone-w: 390px;          /* ширина экрана: запас по вертикали для выбора фрагмента без обрезки ширины */
+  --ui-desktop-w: 1100px;       /* >= 1100 px, помещается в правой колонке с наездом */
+  --ui-desktop-h: 680px;
+  --lh-safe: 1.2;               /* минимальный line-height Inter без переполнения scrollHeight */
+  --lh-headline: 1.14;          /* line-height заголовков 88–120 px без переполнения scrollHeight */
+  --device-bezel: 12px;
+  --device-bar: 40px;
+  --line-w: 2px;
+  --track-dot: 24px;
+  --track-payment: 28px;
+  --pulse-ring: 56px;
+  --d-enter: 560ms;
+  --d-mask: 680ms;
+  --d-count: 900ms;
+  --d-crossfade: 400ms;
+  --d-duck: 320ms;
+  --duck-level: 0.35;
+  /* Тень пола под устройством: градиент вместо большого blur box-shadow (детерминированный растр). */
+  --shadow-floor: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.32) 48%, transparent 72%);
+  --bar-min: 10px;              /* минимальная видимая ширина полосы воронки при малых долях */
+  --device-status-bar: 24px;    /* статус-бар телефона над снимком: вырез не заходит на содержимое экрана */
+  --ui-fragment-w: 480px;       /* ширина увеличенного фрагмента карточки рядом с телефоном */
+}

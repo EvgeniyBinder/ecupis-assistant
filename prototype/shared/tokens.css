@@ -1,0 +1,58 @@
+/* Дизайн-токены и базовые компоненты демо «Помощник ЕЦУПИС».
+   Общие для клиентского Mini App, консоли оператора, B2B-панели и калькулятора.
+   Принципы: спокойно, крупная типографика, один акцент (глубокий зелёный), цвет не единственный носитель смысла. */
+:root {
+  --bg: #f4f2ec; --surface: #ffffff; --surface-2: #faf9f6; --ink: #1d1d1f; --ink-2: #55555a; --line: #e4e1d8;
+  --accent: #0b6b4f; --accent-ink: #ffffff; --accent-soft: #e3f1eb;
+  --warn: #8a5200; --warn-soft: #fff1d6; --danger: #b3261e; --danger-soft: #fdecea; --info: #1f5fa8; --info-soft: #e7f0fb;
+  --radius: 20px; --radius-sm: 12px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tap: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121413; --surface: #1c1f1d; --surface-2: #232725; --ink: #f2f2f0; --ink-2: #b5b7b2; --line: #2e3230;
+    --accent: #3dba8c; --accent-ink: #06241a; --accent-soft: #163528;
+    --warn: #f0b95c; --warn-soft: #3a2c10; --danger: #ff8a80; --danger-soft: #3d1b18; --info: #8ab8f0; --info-soft: #14293f;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.01em; line-height: 1.15; }
+h1 { font-size: 30px; font-weight: 700; } h2 { font-size: 22px; font-weight: 650; } h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; } .muted { color: var(--ink-2); } .small { font-size: 14px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 20px; border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; transition: transform .12s ease, opacity .12s ease; }
+.btn:active { transform: scale(.98); } .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.secondary { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost { background: transparent; color: var(--accent); } .btn.danger { background: var(--danger); color: #fff; } .btn.block { width: 100%; }
+
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.row { display: flex; align-items: center; gap: 12px; } .row.between { justify-content: space-between; } .stack { display: grid; gap: 12px; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.danger { background: var(--danger-soft); color: var(--danger); } .chip.info { background: var(--info-soft); color: var(--info); }
+.chip.neutral { background: var(--surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.timeline li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); }
+.timeline .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; box-shadow: inset 0 0 0 2px var(--line); display: grid; place-items: center; font-size: 13px; }
+.timeline li.done { color: var(--ink); } .timeline li.done .dot { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.timeline li.current { color: var(--ink); font-weight: 600; } .timeline li.current .dot { box-shadow: inset 0 0 0 6px var(--accent); }
+
+.demo-banner { background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 600; padding: 6px 12px; text-align: center; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; box-shadow: var(--shadow); z-index: 50; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: min(100%, 520px); background: var(--surface); border-radius: 24px 24px 0 0; padding: 22px; display: grid; gap: 14px; max-height: 88vh; overflow: auto; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.data th { text-align: left; font-size: 13px; color: var(--ink-2); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+table.data td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; } table.data tr:hover td { background: var(--surface-2); }
+.bar { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .bar > span { display: block; height: 100%; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,54 @@
+{
+  "_note": "Сгенерировано site/build.mjs из deck/sources.json и film/sources.json по site/content.json. Только источники фактов на странице.",
+  "sources": [
+    {
+      "id": "plan",
+      "title": "Внутренний план и продуктовые допущения (docs/PLAN.md)",
+      "url": "docs/PLAN.md",
+      "date": "19.12.2026",
+      "label": "оценка"
+    },
+    {
+      "id": "r1-features",
+      "title": "Внутренний отчёт docs/research/01, раздел 3: состав сервисов ЕЦУПИС (по сайту и пресс-релизам компании)",
+      "url": "docs/research/01_ecupis_market_regulation.md",
+      "date": "19.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "r2-sample",
+      "title": "Внутренний отчёт docs/research/02: выборка 112 текстов (отзывы RuStore, Отзовик, Legalbet, вопросы юристам), 51 с проблемой; доли — оценка",
+      "url": "docs/research/02_player_problems.md",
+      "date": "19.12.2026",
+      "label": "оценка"
+    },
+    {
+      "id": "cupis-fraud",
+      "title": "ЕЦУПИС: справка «Мошенничество с использованием ЕДИНОГО ЦУПИС и SberPay»",
+      "url": "https://1cupis.ru/info/help/bezopasnost/moshennichestvo-s-ispolzovaniem-edinogo-tsupis-i-sberpay/",
+      "date": "19.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "ved-max",
+      "title": "Ведомости: НСПК и MAX — меморандум о платёжном мини-приложении",
+      "url": "https://www.vedomosti.ru/technologies/industries_and_markets/news/2026/06/04/1203249-nspk-max-platezhnoe-prilozhenie",
+      "date": "04.06.2026",
+      "label": "отраслевой источник"
+    },
+    {
+      "id": "rustore-app",
+      "title": "RuStore: страница приложения «Кошелёк ЦУПИС»",
+      "url": "https://www.rustore.ru/catalog/app/ru.cupis.wallet",
+      "date": "19.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "prototype",
+      "title": "Прототип в этом репозитории (prototype/): все данные вымышленные",
+      "url": "prototype/index.html",
+      "date": "19.12.2026",
+      "label": "оценка"
+    }
+  ]
+}

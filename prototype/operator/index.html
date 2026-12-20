@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Консоль оператора · демо</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="operator.css">
+</head>
+<body>
+  <div class="demo-banner" id="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+
+  <header class="app-head">
+    <div class="wrap head-inner">
+      <div>
+        <p class="eyebrow">Сервисный слой поддержки · прототип</p>
+        <h1>Консоль оператора</h1>
+        <p class="muted small">Что видит сотрудник поддержки, когда игрок передал обращение из помощника.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Разделы консоли">
+        <button class="tab" id="tab-queue" type="button" role="tab" aria-selected="true" aria-controls="view-queue">Очередь обращений</button>
+        <button class="tab" id="tab-pilot" type="button" role="tab" aria-selected="false" aria-controls="view-pilot">Результаты пилота</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-queue" role="tabpanel" aria-labelledby="tab-queue">
+      <div class="section-head">
+        <h2>Очередь обращений</h2>
+        <p class="muted small" id="queue-time"></p>
+      </div>
+
+      <div class="kpi-strip" aria-label="Показатели очереди, демо-данные">
+        <article class="card kpi">
+          <p class="kpi-label">Решено без оператора</p>
+          <p class="kpi-value" id="kpi-deflection">—</p>
+          <p class="kpi-hint small">доля обращений, закрытых ботом, от всех</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Решено с первого обращения</p>
+          <p class="kpi-value" id="kpi-fcr">—</p>
+          <p class="kpi-hint small">доля решённых обращений без повторного контакта</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Среднее время обработки, мин</p>
+          <p class="kpi-value" id="kpi-aht">—</p>
+          <p class="kpi-hint small">среднее время по обращениям, которые вёл оператор</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Повторные обращения</p>
+          <p class="kpi-value" id="kpi-repeat">—</p>
+          <p class="kpi-hint small">доля обращений с признаком повторного контакта</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+      </div>
+
+      <div class="queue-bar">
+        <div class="filters" role="group" aria-label="Фильтры очереди">
+          <button class="filter" id="filter-all" type="button" aria-pressed="true">Все</button>
+          <button class="filter" id="filter-high" type="button" aria-pressed="false">Высокий приоритет</button>
+          <button class="filter" id="filter-overdue" type="button" aria-pressed="false">Просрочены</button>
+          <button class="filter" id="filter-bot" type="button" aria-pressed="false">Решены ботом</button>
+        </div>
+        <button class="btn secondary" id="queue-csv" type="button">Скачать очередь (CSV)</button>
+      </div>
+      <p class="muted small queue-count" id="queue-count" aria-live="polite"></p>
+
+      <div class="card table-card">
+        <table class="data" id="tickets-table">
+          <caption class="sr-only">Обращения в очереди. Строку можно открыть кликом или клавишей Enter.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Номер</th>
+              <th scope="col">Тема</th>
+              <th scope="col">Канал</th>
+              <th scope="col">Кто обработал</th>
+              <th scope="col">Приоритет</th>
+              <th scope="col">Срок SLA</th>
+              <th scope="col">Состояние</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-pilot" role="tabpanel" aria-labelledby="tab-pilot" hidden>
+      <div class="section-head">
+        <h2>Результаты пилота</h2>
+        <p class="muted small">Как измеряется эффект помощника против контрольной группы.</p>
+      </div>
+
+      <p class="notice" id="pilot-notice">Иллюстрация на вымышленных числах. Реальные результаты появятся только после пилота с контрольной группой на данных ЕЦУПИС</p>
+
+      <details class="card method">
+        <summary>Как мы измеряем</summary>
+        <ul>
+          <li>Контрольная группа проходит тот же путь без помощника; сравнение идёт только между двумя группами.</li>
+          <li>Метрики, пороги значимости и правило засчитывания результата фиксируются до старта пилота.</li>
+          <li>Срок наблюдения — 10–12 недель, этого достаточно, чтобы увидеть повторные обращения и завершение идентификации.</li>
+          <li>Оплата за результат — только по заранее согласованной метрике и только по фактическим данным пилота.</li>
+        </ul>
+      </details>
+
+      <div class="card pilot-card">
+        <h2>Завершили идентификацию</h2>
+        <p class="muted small">Измените числа — результат пересчитается сразу. Это калькулятор, а не обещание эффекта.</p>
+
+        <div class="pilot-groups">
+          <div class="group">
+            <h3>Контрольная группа</h3>
+            <p class="muted small">Без помощника</p>
+            <label class="field">Размер группы, чел.
+              <input id="pilot-control-n" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">Завершили идентификацию, чел.
+              <input id="pilot-control-completed" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <p class="group-rate" id="pilot-control-rate">—</p>
+            <div class="bar" id="pilot-control-bar-wrap" role="img" aria-label="Доля завершивших в контрольной группе"><span id="pilot-control-bar"></span></div>
+          </div>
+          <div class="group">
+            <h3>Группа с помощником</h3>
+            <p class="muted small">С сервисным помощником</p>
+            <label class="field">Размер группы, чел.
+              <input id="pilot-pilot-n" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <label class="field">Завершили идентификацию, чел.
+              <input id="pilot-pilot-completed" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <p class="group-rate" id="pilot-pilot-rate">—</p>
+            <div class="bar" id="pilot-pilot-bar-wrap" role="img" aria-label="Доля завершивших в группе с помощником"><span id="pilot-pilot-bar"></span></div>
+          </div>
+        </div>
+
+        <p class="pilot-error" id="pilot-error" role="alert" hidden></p>
+
+        <div class="pilot-result" id="pilot-result" aria-live="polite"></div>
+        <p class="significance-line"><span class="chip neutral" id="pilot-significance">Результат не рассчитан</span></p>
+      </div>
+
+      <section class="card metrics-card">
+        <h2>Какие метрики будем сравнивать</h2>
+        <ol class="metrics-list">
+          <li><strong>Решено без оператора</strong><span>Доля обращений, закрытых помощником без участия сотрудника, от всех обращений.</span></li>
+          <li><strong>Решено с первого обращения</strong><span>Доля решённых обращений, по которым игрок не возвращался повторно.</span></li>
+          <li><strong>Среднее время обработки</strong><span>Средние минуты, которые оператор тратит на одно обращение (AHT).</span></li>
+          <li><strong>Повторные обращения</strong><span>Доля обращений с признаком повторного контакта по той же проблеме.</span></li>
+          <li><strong>Завершение идентификации</strong><span>Доля игроков группы, доведших проверку данных до конца, против контрольной группы.</span></li>
+        </ol>
+      </section>
+    </section>
+  </main>
+
+  <aside class="ticket-panel" id="ticket-panel" role="dialog" aria-labelledby="ticket-panel-title" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow" id="ticket-panel-id"></p>
+        <h2 id="ticket-panel-title">Карточка обращения</h2>
+      </div>
+      <button class="btn ghost panel-close" id="ticket-panel-close" type="button">Закрыть · Esc</button>
+    </div>
+    <div class="panel-body stack">
+      <section class="panel-block">
+        <p class="muted" id="ticket-panel-summary"></p>
+        <p class="small" id="ticket-panel-state"></p>
+      </section>
+      <section class="panel-block" id="ticket-operation" hidden>
+        <h3>Операция</h3>
+        <div id="ticket-operation-body" class="stack"></div>
+      </section>
+      <section class="panel-block">
+        <h3>Что уже собрано помощником / чего не хватает</h3>
+        <dl class="facts" id="ticket-collected"></dl>
+        <h4>Чего не хватает</h4>
+        <div id="ticket-missing" class="stack"></div>
+      </section>
+      <section class="panel-block">
+        <h3>Рекомендуемый ответ</h3>
+        <p class="muted small" id="ticket-suggest-text"></p>
+        <button class="btn secondary" id="ticket-reply-suggest" type="button">Подставить в ответ</button>
+        <label class="field" for="ticket-reply">Ответ оператора</label>
+        <textarea id="ticket-reply" rows="6" placeholder="Текст ответа оператора"></textarea>
+      </section>
+    </div>
+    <div class="panel-foot">
+      <button class="btn block" id="ticket-close" type="button">Закрыть обращение</button>
+      <button class="btn secondary block" id="ticket-security" type="button">Передать в службу безопасности</button>
+    </div>
+  </aside>
+
+  <div id="toast-host" aria-live="polite"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/logic.js"></script>
+  <script src="operator.js"></script>
+</body>
+</html>

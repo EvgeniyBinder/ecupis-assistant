@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо-стенд · Помощник ЕЦУПИС</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="stand.css">
+</head>
+<body>
+  <div class="demo-banner" id="demo-banner" data-testid="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+
+  <header class="stand-head">
+    <div class="stand-title">
+      <p class="eyebrow">Прототип сервисного помощника · ответственная игра</p>
+      <h1>Демо-стенд: всё на одном экране</h1>
+      <p class="muted small">Слева — приложение игрока, справа — консоль оператора и панели демо. Данные вымышлены.</p>
+    </div>
+
+    <section class="tour" aria-label="Тур по демо">
+      <div class="tour-top">
+        <span class="chip" id="tour-step" data-testid="tour-step">Шаг 1 из 5</span>
+        <h2 id="tour-title" data-testid="tour-title">Игрок видит понятный статус</h2>
+      </div>
+      <p class="tour-note muted small" id="tour-note" data-testid="tour-note"></p>
+      <div class="tour-controls">
+        <button class="btn secondary" id="tour-prev" data-testid="tour-prev" type="button">← Назад</button>
+        <div class="tour-dots" id="tour-dots" data-testid="tour-dots" aria-label="Шаги тура"></div>
+        <button class="btn" id="tour-next" data-testid="tour-next" type="button">Далее →</button>
+        <button class="btn" id="tour-finish" data-testid="tour-finish" type="button" hidden>Конец демо · Сначала</button>
+      </div>
+    </section>
+  </header>
+
+  <main class="stand-main">
+    <section class="phone-col" aria-label="Приложение игрока">
+      <div class="frame-label">
+        <span class="chip neutral">1 · игрок</span>
+        <span class="small muted">телефон 390 × 844</span>
+      </div>
+      <div class="phone-frame">
+        <iframe id="phone-frame" data-testid="phone-frame" title="Приложение игрока" width="390" height="844" src="../client/index.html"></iframe>
+      </div>
+    </section>
+
+    <section class="side-col" aria-label="Консоль и панели демо">
+      <div class="frame-label">
+        <span class="chip neutral" id="side-label" data-testid="side-label">2 · поддержка</span>
+        <span class="small muted" id="side-note">Очередь обращений</span>
+      </div>
+      <div class="side-frame-wrap" id="side-wrap">
+        <iframe id="side-frame" data-testid="side-frame" title="Консоль оператора" src="../operator/index.html"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="stand.js"></script>
+</body>
+</html>

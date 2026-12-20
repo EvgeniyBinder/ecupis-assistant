@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор пилота · демо</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="roi.css">
+</head>
+<body>
+  <div class="demo-banner no-print" id="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+
+  <nav class="back-nav no-print" aria-label="Навигация демо">
+    <div class="wrap nav-inner">
+      <a class="back-link" href="../index.html">К стартовой странице демо</a>
+      <button class="btn secondary" id="roi-print" type="button">Печать</button>
+    </div>
+  </nav>
+
+  <header class="app-head">
+    <div class="wrap head-inner">
+      <p class="eyebrow">Экономика пилота · прототип</p>
+      <h1>Калькулятор пилота</h1>
+      <p class="muted small">Подставьте числа ЕЦУПИС и проверьте, окупается ли пилот. Формула открыта; расчёт — не прогноз и не обещание.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="example-notice" aria-labelledby="example-title">
+      <div>
+        <h2 id="example-title">Значения в полях — пример для расчёта. Подставьте данные ЕЦУПИС</h2>
+        <p class="small">Числа в полях вымышлены: пример, не данные ЕЦУПИС. Они нужны только чтобы показать работу формулы — итог зависит от введённых вами чисел.</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn" id="roi-fill-example" type="button">Подставить пример</button>
+        <button class="btn secondary" id="roi-clear" type="button">Очистить</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="card inputs-card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Ваши числа</h2>
+        <p class="muted small">Все поля обязательны. Результат пересчитывается сразу при вводе.</p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="roi-contacts">Обращения в месяц</label>
+            <div class="field-control">
+              <input id="roi-contacts" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-contacts-hint">
+              <span class="unit">шт./мес.</span>
+            </div>
+            <p class="field-hint" id="roi-contacts-hint">Где взять число в ЕЦУПИС: статистика обращений в поддержку за 12 месяцев, среднее за месяц.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-cost">Стоимость одного обращения</label>
+            <div class="field-control">
+              <input id="roi-cost" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-cost-hint">
+              <span class="unit">₽ / обращение</span>
+            </div>
+            <p class="field-hint" id="roi-cost-hint">Где взять число в ЕЦУПИС: затраты на обработку одного обращения — время оператора и каналы связи.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-deflection">Доля решённых без оператора</label>
+            <div class="field-control">
+              <input id="roi-deflection" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-deflection-hint">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-hint" id="roi-deflection-hint">Где взять число в ЕЦУПИС: отчёт по обращениям, закрытым без сотрудника; до пилота — зафиксированная цель.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-repeat-share">Доля повторных обращений</label>
+            <div class="field-control">
+              <input id="roi-repeat-share" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-repeat-share-hint">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-hint" id="roi-repeat-share-hint">Где взять число в ЕЦУПИС: статистика повторных контактов по той же проблеме.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-repeat-reduction">На сколько снижаются повторные</label>
+            <div class="field-control">
+              <input id="roi-repeat-reduction" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-repeat-reduction-hint">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-hint" id="roi-repeat-reduction-hint">Где взять число в ЕЦУПИС: результат пилота с контрольной группой; до пилота — допущение.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-fee">Фиксированная плата за пилот</label>
+            <div class="field-control">
+              <input id="roi-fee" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-fee-hint">
+              <span class="unit">₽</span>
+            </div>
+            <p class="field-hint" id="roi-fee-hint">Где взять число: коммерческое предложение и договор на пилот.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-license">Ежемесячная лицензия</label>
+            <div class="field-control">
+              <input id="roi-license" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-license-hint">
+              <span class="unit">₽ / мес.</span>
+            </div>
+            <p class="field-hint" id="roi-license-hint">Где взять число: коммерческое предложение по лицензии.</p>
+          </div>
+
+          <div class="field">
+            <label for="roi-months">Горизонт</label>
+            <div class="field-control">
+              <input id="roi-months" type="number" inputmode="decimal" min="0" step="any" aria-describedby="roi-months-hint">
+              <span class="unit">мес.</span>
+            </div>
+            <p class="field-hint" id="roi-months-hint">Где взять число: срок, на который ЕЦУПИС планирует считать эффект.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results-card" aria-labelledby="results-title">
+        <h2 id="results-title">Результат</h2>
+        <p class="muted small">Сценарий на введённых числах, не прогноз эффекта.</p>
+
+        <div class="error-box" id="roi-error" role="alert" hidden></div>
+        <p class="empty-hint" id="roi-empty">Заполните поля</p>
+
+        <div class="results" id="roi-results" aria-live="polite" hidden>
+          <div class="result-item">
+            <p class="label">Экономия в месяц</p>
+            <p class="value" id="roi-saving">—</p>
+            <p class="hint">Избежанные обращения × стоимость одного обращения.</p>
+          </div>
+          <div class="result-item">
+            <p class="label">Чистая экономия в месяц</p>
+            <p class="value" id="roi-net">—</p>
+            <p class="hint">Экономия за вычетом ежемесячной лицензии.</p>
+          </div>
+          <div class="result-item">
+            <p class="label">Срок окупаемости</p>
+            <p class="value" id="roi-payback">—</p>
+            <p class="hint">Фиксированная плата за пилот / чистая экономия в месяц, округлено до 0,1 мес.</p>
+          </div>
+          <div class="result-item">
+            <p class="label">Итог за горизонт</p>
+            <p class="value" id="roi-total">—</p>
+            <p class="hint">Чистая экономия за горизонт за вычетом фиксированной платы за пилот.</p>
+          </div>
+          <div class="result-item">
+            <p class="label">Безубыточная доля решённых без оператора</p>
+            <p class="value" id="roi-breakeven">—</p>
+            <p class="hint">Доля, при которой экономия в месяц равна лицензии; один знак после запятой.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card sensitivity-card" aria-labelledby="sensitivity-title">
+      <h2 id="sensitivity-title">Чувствительность к доле и лицензии</h2>
+      <p class="muted small">Чистая экономия в месяц при разной доле решённых без оператора и трёх значениях лицензии. Каждая ячейка считается той же формулой roiScenario; остальные числа — как введено.</p>
+      <p class="sensitivity-empty" id="roi-sensitivity-empty">Заполните поля</p>
+      <div class="table-scroll" id="roi-sensitivity-wrap" hidden>
+        <table class="data" id="roi-sensitivity">
+          <caption class="sr-only">Чистая экономия в месяц по доле решённых без оператора и размеру лицензии</caption>
+          <thead>
+            <tr>
+              <th scope="col">Доля решённых без оператора</th>
+              <th scope="col">Лицензия −25 %<span class="th-sub" id="roi-sens-h-low"></span></th>
+              <th scope="col">Лицензия: как введено<span class="th-sub" id="roi-sens-h-base"></span></th>
+              <th scope="col">Лицензия +25 %<span class="th-sub" id="roi-sens-h-high"></span></th>
+            </tr>
+          </thead>
+          <tbody id="roi-sensitivity-body"></tbody>
+        </table>
+      </div>
+      <p class="muted small" id="roi-sensitivity-license"></p>
+    </section>
+
+    <details class="card method" id="roi-method">
+      <summary>Как считается</summary>
+      <div class="method-body">
+        <h3>Формула словами</h3>
+        <p>Обращения делим на две группы: «решённые помощником» — они сразу не доходят до оператора (доля d), и все остальные (доля 1 − d). Среди остальных доля s возвращается повторно, а помощник снижает число таких повторных на r. Значит, избежано d + (1 − d) · s · r от всех обращений C, и каждое из них стоит c — стоимость одного обращения.</p>
+        <p class="formula">экономия в месяц saved = C · c · (d + (1 − d) · s · r)</p>
+        <p>Чистая экономия в месяц — это экономия минус ежемесячная лицензия. Срок окупаемости — фиксированная плата за пилот, делённая на чистую экономию; если чистая экономия неположительна, пилот не окупается. Итог за горизонт — чистая экономия, умноженная на число месяцев, минус плата за пилот. Безубыточная доля решённых без оператора — решение уравнения «экономия(d) = лицензия» по той же формуле: при ней экономия ровно покрывает лицензию.</p>
+        <h3>Допущения</h3>
+        <ul>
+          <li>Число обращений и стоимость одного обращения берутся из данных ЕЦУПИС; в калькуляторе их подставляет пользователь. Значения по умолчанию — пример, не данные ЕЦУПИС.</li>
+          <li>Экономия считается только как избежанные обращения: без роста продаж, без роста ставок, без косвенных эффектов и без обещаний результата.</li>
+          <li>Доли, стоимость обращения, лицензия и плата за пилот постоянны весь горизонт; горизонт линейный, без дисконтирования, инфляции и изменения тарифов.</li>
+          <li>Плата за пилот и ежемесячная лицензия — введённые пользователем условия коммерческого предложения, а не расчёт или прогноз.</li>
+          <li>Результат зависит целиком от введённых чисел. Это калькулятор сценария, не прогноз и не гарантия окупаемости.</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <section class="print-only wrap" aria-label="Введённые числа">
+    <h2>Введённые числа</h2>
+    <dl class="print-facts" id="roi-print-values"></dl>
+  </section>
+
+  <footer class="wrap print-note">Расчёт по числам, введённым пользователем. Не прогноз</footer>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/logic.js"></script>
+  <script src="roi.js"></script>
+</body>
+</html>

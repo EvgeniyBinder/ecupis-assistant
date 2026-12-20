@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040d09">
+  <title>Помощник ЕЦУПИС — сервисный слой над Кошельком (ДЕМО)</title>
+  <meta name="description" content="Демо-страница продукта: фильм, живое приложение игрока и материалы для команды ЕЦУПИС. Все данные вымышленные.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="film/tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site-root">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="mark">Помощник <span class="mark-dot">·</span> демо</span>
+      <nav class="topnav" aria-label="Разделы страницы">
+        <a href="#film">Фильм</a>
+        <a href="#try">Приложение</a>
+        <a href="#team">Команде ЕЦУПИС</a>
+        <a href="#start">Как начать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Первый экран -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <span class="demo-badge" data-testid="site-demo-banner">ДЕМО · вымышленные данные</span>
+        <p class="eyebrow">Сервисный слой · ответственная игра</p>
+        <h1 id="hero-title">Сервисный слой<br>над Кошельком ЦУПИС</h1>
+        <p class="hero-lede">Одно ядро связывает игрока, оператора и партнёров. Мы не заменяем Кошелёк, «Ответственную игру» и антифрод — добавляем слой поверх них.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#film">Фильм · новая версия скоро</a>
+          <a class="btn ghost" href="#try">Открыть приложение</a>
+        </div>
+        <p class="hero-meta">Фильм, живое демо-приложение и материалы для команды — на одной странице.</p>
+      </div>
+    </section>
+
+    <!-- 2. Фильм -->
+    <section class="section" id="film" aria-labelledby="film-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 · Фильм</p>
+          <h2 id="film-title">Четыре минуты о продукте</h2>
+          <p class="lede">Короткий фильм: от зависшей операции до предложения.</p>
+        </div>
+        <div class="film-frame">
+          <img class="film-poster" data-testid="site-film-poster" src="film/stills/01-c0-stuck.png" alt="Кадр из фильма-презентации" width="1920" height="1080"><p class="film-soon">Новая версия фильма готовится и появится здесь</p>
+        </div>
+        <p class="foot">Обновлённый фильм с субтитрами будет опубликован на этой странице.</p>
+      </div>
+    </section>
+
+    <!-- 3. Попробуйте приложение -->
+    <section class="section" id="try" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 · Живое демо</p>
+          <h2 id="try-title">Попробуйте приложение</h2>
+          <p class="lede">То же приложение игрока, что в фильме. Все операции и числа вымышленные.</p>
+        </div>
+        <div class="try-grid">
+          <div class="phone-wrap">
+            <div class="phone">
+              <iframe id="app-frame" data-testid="app-frame" src="prototype/client/" title="Демо-приложение игрока"></iframe>
+            </div>
+            <a class="open-alone" href="prototype/client/">Открыть отдельно →</a>
+          </div>
+          <ol class="hints">
+            <li>
+              <span class="hint-n">01</span>
+              <div><h3>Статус операции</h3><p>На главной откройте «Что с моими деньгами» и посмотрите этапы платежа простым языком.</p></div>
+            </li>
+            <li>
+              <span class="hint-n">02</span>
+              <div><h3>Передать оператору</h3><p>Операция OP-1005 просрочена: нажмите «Передать оператору» и отправьте готовую карточку.</p></div>
+            </li>
+            <li>
+              <span class="hint-n">03</span>
+              <div><h3>«Пишут от имени ЦУПИС»</h3><p>В «Безопасность» проверьте контакт @ecupis_dem0_bot и получите вердикт.</p></div>
+            </li>
+            <li>
+              <span class="hint-n">04</span>
+              <div><h3>Лимиты</h3><p>В «Ответственная игра» измените дневной лимит: увеличение вступит в силу после паузы.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Для команды ЕЦУПИС -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 · Команде ЕЦУПИС</p>
+          <h2 id="team-title">Три рабочих экрана</h2>
+          <p class="lede">Каждая карточка открывает живую страницу прототипа, а не картинку.</p>
+        </div>
+        <div class="team-grid">
+          <a class="team-card" href="prototype/operator/">
+            <img src="media/operator-pilot.png" alt="Снимок экрана: консоль оператора с результатами пилота" loading="lazy" width="1440" height="900">
+            <div class="team-body"><h3>Консоль оператора</h3><p>Структурированное обращение, очередь по срокам и результаты пилота.</p><span class="card-go">Открыть →</span></div>
+          </a>
+          <a class="team-card" href="prototype/b2b/">
+            <img src="media/b2b-table-panel.png" alt="Снимок экрана: панель качества интеграций партнёров" loading="lazy" width="1440" height="900">
+            <div class="team-body"><h3>Панель партнёров</h3><p>Качество интеграций и места, где требуется внимание.</p><span class="card-go">Открыть →</span></div>
+          </a>
+          <a class="team-card" href="prototype/roi/">
+            <img src="media/roi-example.png" alt="Снимок экрана: калькулятор пилота с вводом исходных данных" loading="lazy" width="1440" height="900">
+            <div class="team-body"><h3>Калькулятор пилота</h3><p>Открытая формула и числа, которые подставит владелец данных.</p><span class="card-go">Открыть →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Шесть проблем → модули: тексты дословно из film/script.json, сцена c3-matrix -->
+    <section class="section" id="matrix" aria-labelledby="matrix-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 · Проблема → модуль</p>
+          <h2 id="matrix-title">Шесть проблем и шесть модулей</h2>
+          <p class="lede">Карта из фильма: каждой проблеме соответствует свой модуль.</p>
+        </div>
+        <table class="matrix" data-testid="matrix-table">
+          <thead><tr><th scope="col">Проблема</th><th scope="col">Модуль</th></tr></thead>
+          <tbody>
+            <tr><td><span class="dot amber"></span>Зависшие операции</td><td><span class="dot mint"></span>Трекер статуса и эскалация</td></tr>
+            <tr><td><span class="dot amber"></span>Отвалы идентификации</td><td><span class="dot mint"></span>Помощник завершения проверки</td></tr>
+            <tr><td><span class="dot amber"></span>Фишинг и блокировки</td><td><span class="dot mint"></span>Проверка канала, статус проверки</td></tr>
+            <tr><td><span class="dot amber"></span>Сбои партнёров</td><td><span class="dot mint"></span>Панель качества интеграций</td></tr>
+            <tr><td><span class="dot amber"></span>Зависимость от выручки</td><td><span class="dot mint"></span>Доведение платежей и B2B-модуль</td></tr>
+            <tr><td><span class="dot amber"></span>Регуляторика и каналы</td><td><span class="dot mint"></span>Веб-ядро, вход в лимиты</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Где работает -->
+    <section class="section" id="channels" aria-labelledby="channels-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">05 · Где работает</p>
+          <h2 id="channels-title">Одно ядро, три канала</h2>
+          <p class="lede">Ядро — веб; каналы перечислены в порядке надёжности.</p>
+        </div>
+        <div class="channel-grid">
+          <div class="channel-card">
+            <span class="ic ic-wallet" aria-hidden="true"></span>
+            <h3>Кошелёк ЦУПИС</h3>
+            <p>Встраивание в приложение и сайт: канал принадлежит самому ЕЦУПИС.</p>
+          </div>
+          <div class="channel-card">
+            <span class="ic ic-monitor" aria-hidden="true"></span>
+            <h3>Браузер</h3>
+            <p>Веб-версия и PWA: работает с телефона и компьютера по ссылке.</p>
+          </div>
+          <div class="channel-card">
+            <span class="ic ic-messages" aria-hidden="true"></span>
+            <h3>MAX</h3>
+            <p>Мини-приложение и бот в мессенджере MAX.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7–8. Заготовки: появятся, когда site/content.json заполнят в следующей задаче -->
+    <section class="section placeholder" id="new-modules" aria-labelledby="new-modules-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">06 · Развитие</p>
+          <h2 id="new-modules-title">Новые модули</h2>
+        </div>
+        <div class="placeholder-grid" id="new-modules-body"></div>
+      </div>
+    </section>
+    <section class="section placeholder" id="outcomes" aria-labelledby="outcomes-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">07 · После внедрения</p>
+          <h2 id="outcomes-title">Что изменится</h2>
+        </div>
+        <div class="placeholder-grid" id="outcomes-body"></div>
+      </div>
+    </section>
+
+    <!-- 9. Как начать -->
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">08 · Как начать</p>
+          <h2 id="start-title">Диагностика → пилот → лицензия</h2>
+          <p class="lede">Лицензия — только после подтверждённого эффекта.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">01</span><h3>Диагностика · 2–3 недели</h3><p>Агрегированные данные и калькулятор</p></li>
+          <li><span class="step-n">02</span><h3>Пилот · 10–12 недель</h3><p>Контрольная группа и измеримый результат</p></li>
+          <li><span class="step-n">03</span><h3>Лицензия</h3><p>После подтверждённого эффекта</p></li>
+        </ol>
+        <button class="btn primary" id="meet-cta" data-testid="meet-cta" type="button">Обсудить на встрече</button>
+        <p class="meet-note" id="meet-note" hidden>Следующий шаг — встреча 30 минут.</p>
+      </div>
+    </section>
+
+    <!-- 10. Источники -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">09 · Источники</p>
+          <h2 id="sources-title">Источники</h2>
+          <p class="lede">Только источники фактов, которые есть на этой странице. Метки достоверности — из исследования проекта.</p>
+        </div>
+        <ul class="sources" id="sources-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>ДЕМО · вымышленные данные · не продукт ЕЦУПИС</span>
+      <span>Локальные шрифты, иконки и медиа · без аналитики и внешних запросов</span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

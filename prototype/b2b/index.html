@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Качество интеграций с букмекерами · демо</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="b2b.css">
+</head>
+<body>
+  <div class="demo-banner" id="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+
+  <header class="app-head">
+    <div class="wrap head-inner">
+      <div>
+        <p class="eyebrow">Инфраструктурный слой · прототип</p>
+        <h1>Качество интеграций с букмекерами</h1>
+        <p class="muted small">Кто из партнёров замедляет платежи игроков и о чём стоит поговорить на встрече</p>
+      </div>
+      <div class="period" role="group" aria-label="Период диаграммы ошибок">
+        <button class="period-btn" id="b2b-period-7" type="button" aria-pressed="false">7 дней</button>
+        <button class="period-btn" id="b2b-period-30" type="button" aria-pressed="true">30 дней</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="kpi-heading">
+      <div class="section-head">
+        <h2 id="kpi-heading">Сводка по всем партнёрам</h2>
+        <p class="muted small">Шесть вымышленных партнёров, демо-данные</p>
+      </div>
+      <div class="kpi-strip" aria-label="Показатели по всем партнёрам, демо-данные">
+        <article class="card kpi">
+          <p class="kpi-label">Средняя успешность пополнений</p>
+          <p class="kpi-value" id="b2b-kpi-success">—</p>
+          <p class="kpi-hint small">среднее успешности пополнений по 6 партнёрам, без взвешивания</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Среднее время выплаты, ч</p>
+          <p class="kpi-value" id="b2b-kpi-payout">—</p>
+          <p class="kpi-hint small">среднее времени выплаты по 6 партнёрам, без взвешивания</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Инцидентов за 30 дней</p>
+          <p class="kpi-value" id="b2b-kpi-incidents">—</p>
+          <p class="kpi-hint small">сумма инцидентов за 30 дней по всем 6 партнёрам</p>
+          <span class="chip neutral">демо-данные</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-heading">
+      <div class="section-head chart-head">
+        <h2 id="chart-heading">Ошибки по дням</h2>
+        <p class="muted small" id="b2b-chart-period"></p>
+      </div>
+      <div id="b2b-chart"></div>
+      <p class="chart-summary" id="b2b-chart-summary" aria-live="polite">—</p>
+    </section>
+
+    <section aria-labelledby="table-heading">
+      <div class="section-head">
+        <h2 id="table-heading">Партнёры</h2>
+        <button class="btn secondary" id="b2b-csv" type="button">Скачать отчёт (CSV)</button>
+      </div>
+      <p class="thresholds" id="b2b-thresholds">Пороги условные, их согласуют с ЕЦУПИС на этапе диагностики.</p>
+      <div class="card table-card">
+        <table class="data" id="b2b-table">
+          <caption class="sr-only">Качество интеграций по партнёрам. Сортировка — кнопки в заголовках; строку можно открыть кликом или клавишей Enter.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending"><button class="sort-btn" id="b2b-sort-name" type="button">Партнёр <span class="sort-mark" aria-hidden="true">↑</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-success" type="button">Успешность пополнений <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-payout" type="button">Время выплаты <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-api" type="button">Ответ API <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-incidents" type="button">Инциденты за 30 дней <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-repeat" type="button">Повторные ошибки <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button class="sort-btn" id="b2b-sort-status" type="button">Статус <span class="sort-mark" aria-hidden="true">↕</span></button></th>
+            </tr>
+          </thead>
+          <tbody id="b2b-table-body"></tbody>
+        </table>
+        <p class="muted small table-foot" id="b2b-table-sort-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card pilot-card" aria-labelledby="pilot-heading">
+      <h2 id="pilot-heading">Как это используется в пилоте</h2>
+      <ol class="pilot-list">
+        <li><strong>Сначала диагностика</strong><span>Сверяем доступные показатели интеграций и вместе с ЕЦУПИС договариваемся, что означает каждый из них.</span></li>
+        <li><strong>Затем ежемесячный отчёт партнёрам</strong><span>Те же показатели и список вопросов по ним выносятся на регулярную встречу с каждым партнёром.</span></li>
+        <li><strong>Согласованные пороги</strong><span>Пороги внимания фиксируются с ЕЦУПИС до начала отчётности и пересматриваются по договорённости.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <aside class="partner-panel" id="b2b-panel" role="dialog" aria-labelledby="b2b-panel-title" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Карточка партнёра · демо</p>
+        <h2 id="b2b-panel-title">Партнёр</h2>
+        <p class="muted small" id="b2b-panel-status"></p>
+      </div>
+      <button class="btn ghost panel-close" id="b2b-panel-close" type="button">Закрыть · Esc</button>
+    </div>
+    <div class="panel-body stack" id="b2b-panel-body"></div>
+  </aside>
+
+  <div id="toast-host" aria-live="polite"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/logic.js"></script>
+  <script src="b2b.js"></script>
+</body>
+</html>

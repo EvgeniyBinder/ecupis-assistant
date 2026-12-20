@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помощник ЕЦУПИС: демо</title>
+  <meta name="theme-color" content="#0b6b4f">
+  <script>
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      var manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = 'manifest.webmanifest';
+      document.head.appendChild(manifestLink);
+    }
+  </script>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="shared/tokens.css">
+  <style>
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .demo-banner { position: sticky; top: 0; z-index: 30; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+    .app-head { background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .head-inner { padding: 32px 24px 30px; }
+    .app-head h1 { margin: 6px 0 8px; }
+
+    .section-head { margin: 34px 0 16px; }
+    .launch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .launch-card { display: flex; flex-direction: column; gap: 10px; min-height: 178px; padding: 20px;
+      border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+      color: var(--ink); text-decoration: none; }
+    .launch-card:hover { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); }
+    .launch-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .launch-card h2 { font-size: 20px; }
+    .launch-card .card-note { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+    .launch-card .card-go { margin-top: auto; font-size: 14px; font-weight: 650; color: var(--accent); }
+    .launch-card .chip { align-self: flex-start; }
+
+    .stand-hero { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; margin-bottom: 16px;
+      padding: 26px 28px; border-radius: var(--radius); color: var(--accent-ink); background: var(--accent);
+      box-shadow: var(--shadow); text-decoration: none; }
+    .stand-hero:hover { box-shadow: inset 0 0 0 3px var(--ink), var(--shadow); }
+    .stand-hero:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .stand-hero h2 { font-size: 26px; margin: 6px 0 8px; }
+    .stand-hero .card-note { font-size: 15px; line-height: 1.45; opacity: .92; }
+    .stand-hero .chip { background: rgba(255,255,255,.16); color: var(--accent-ink); align-self: flex-start; }
+    .stand-hero .card-go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+      border-radius: 999px; background: var(--surface); color: var(--accent); font-weight: 650; white-space: nowrap; }
+    @media (max-width: 640px) { .stand-hero { grid-template-columns: 1fr; padding: 20px; } }
+
+    .steps { list-style: none; counter-reset: step; display: grid; gap: 10px; margin: 0; padding: 0;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; padding: 16px;
+      border-radius: var(--radius-sm); background: var(--surface); font-size: 15px; line-height: 1.45; box-shadow: var(--shadow); }
+    .steps li::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; }
+
+    .channel-note { margin: 16px 0 60px; padding: 20px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .channel-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+    .foot-note { margin: 0 auto 36px; font-size: 13px; color: var(--ink-2); }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .head-inner { padding: 26px 16px; }
+      .launch-card { min-height: 140px; }
+      .channel-note { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" id="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+
+  <header class="app-head">
+    <div class="wrap head-inner">
+      <p class="eyebrow">Прототип сервисного помощника · ответственная игра</p>
+      <h1>Помощник ЕЦУПИС: демо</h1>
+      <p class="muted">Четыре экрана прототипа: от приложения для игроков до расчёта экономики пилота.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="screens-title">
+      <div class="section-head">
+        <h2 id="screens-title">Экраны демо</h2>
+        <p class="muted small">Откройте любую страницу или посмотрите по порядку — подсказка ниже.</p>
+      </div>
+      <a class="stand-hero" id="launcher-stand" href="stand/index.html">
+        <div>
+          <span class="chip neutral">Главное · один экран</span>
+          <h2>Демо-стенд: всё на одном экране</h2>
+          <p class="card-note">Телефон игрока и консоль оператора рядом, живая передача обращения, пошаговый тур на 5 шагов. Откройте, чтобы показать продукт целиком.</p>
+        </div>
+        <span class="card-go">Открыть стенд →</span>
+      </a>
+      <div class="launch-grid">
+        <a class="launch-card" id="launcher-client" href="client/index.html">
+          <span class="chip neutral">1 · игрок</span>
+          <h2>Приложение для игроков</h2>
+          <p class="card-note">Что покажет: статус операции, понятное объяснение этапа и передачу оператору.</p>
+          <span class="card-go">Открыть →</span>
+        </a>
+        <a class="launch-card" id="launcher-operator" href="operator/index.html">
+          <span class="chip neutral">2 · поддержка</span>
+          <h2>Консоль оператора</h2>
+          <p class="card-note">Что покажет: структурированное обращение, очередь и результаты пилота.</p>
+          <span class="card-go">Открыть →</span>
+        </a>
+        <a class="launch-card" id="launcher-b2b" href="b2b/index.html">
+          <span class="chip neutral">3 · партнёры</span>
+          <h2>Панель качества интеграций</h2>
+          <p class="card-note">Что покажет: качество интеграций партнёров и где требуется внимание.</p>
+          <span class="card-go">Открыть →</span>
+        </a>
+        <a class="launch-card" id="launcher-roi" href="roi/index.html">
+          <span class="chip neutral">4 · экономика</span>
+          <h2>Калькулятор пилота</h2>
+          <p class="card-note">Что покажет: окупаемость на числах, которые подставит владелец ЕЦУПИС.</p>
+          <span class="card-go">Открыть →</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">Как посмотреть за 5 минут</h2>
+        <p class="muted small">Порядок показа владельцу: от сценария игрока к цифрам.</p>
+      </div>
+      <ol class="steps">
+        <li>В приложении для игроков откройте просроченную операцию и передайте её оператору.</li>
+        <li>В консоли оператора посмотрите структурированное обращение и вкладку результатов пилота.</li>
+        <li>В панели интеграций найдите партнёра, требующего внимания.</li>
+        <li>В калькуляторе подставьте свои числа и проверьте расчёт по открытой формуле.</li>
+      </ol>
+    </section>
+
+    <section class="channel-note" aria-labelledby="channel-title">
+      <h2 id="channel-title">Как это выглядит у игрока</h2>
+      <p>В боевой версии клиентское приложение — веб-приложение: оно открывается внутри Кошелька ЦУПИС, в браузере и как мини-приложение в мессенджере MAX. В этом демо показан только локальный прототип экрана.</p>
+      <p>Чувствительные операции — идентификация, пароли, коды, карты, паспорта — в чате не обрабатываются. Для них прототип ведёт в официальный защищённый раздел ЕЦУПИС: это заглушка перехода, без передачи данных. Текст без картинок: так безопаснее для демо.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot-note">Все данные вымышлены. Ссылки относительные, страницы открываются с локального диска.</footer>
+  <script>
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      }
+    }
+  </script>
+</body>
+</html>

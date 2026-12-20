@@ -1,0 +1,14 @@
+{
+  "_note": "Заготовка для следующей задачи (G6): newModules и outcomes — массивы объектов {title, text}. Пока они пусты, одноимённые секции страницы скрыты. sourceIds — только источники фактов, которые есть на странице; site/sources.json собирается из deck/sources.json и film/sources.json скриптом site/build.mjs.",
+  "newModules": [],
+  "outcomes": [],
+  "sourceIds": [
+    "plan",
+    "r1-features",
+    "r2-sample",
+    "cupis-fraud",
+    "ved-max",
+    "rustore-app",
+    "prototype"
+  ]
+}

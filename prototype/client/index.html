@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b6b4f">
+<title>Помощник — демо-интерфейс</title>
+<script>
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  var manifestLink = document.createElement('link');
+  manifestLink.rel = 'manifest';
+  manifestLink.href = '../manifest.webmanifest';
+  document.head.appendChild(manifestLink);
+}
+</script>
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="client.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="demo-banner" data-testid="demo-banner">ДЕМО · вымышленные данные · не продукт ЕЦУПИС</div>
+  <main class="screen" id="screen" tabindex="-1"></main>
+  <nav class="bottom-bar tab-bar" id="bottom-bar" aria-label="Вкладки"></nav>
+  <div id="overlay-root"></div>
+</div>
+<script src="../shared/data.js"></script>
+<script src="../shared/logic.js"></script>
+<script src="client.js"></script>
+<script>
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  }
+}
+</script>
+</body>
+</html>
