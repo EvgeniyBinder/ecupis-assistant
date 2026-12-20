@@ -35,7 +35,7 @@
         <h1 id="hero-title">Сервисный слой<br>над Кошельком ЦУПИС</h1>
         <p class="hero-lede">Одно ядро связывает игрока, оператора и партнёров. Мы не заменяем Кошелёк, «Ответственную игру» и антифрод — добавляем слой поверх них.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#film">Фильм · новая версия скоро</a>
+          <a class="btn primary" href="#film">Смотреть фильм · 5 мин</a>
           <a class="btn ghost" href="#try">Открыть приложение</a>
         </div>
         <p class="hero-meta">Фильм, живое демо-приложение и материалы для команды — на одной странице.</p>
@@ -47,13 +47,17 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">01 · Фильм</p>
-          <h2 id="film-title">Четыре минуты о продукте</h2>
-          <p class="lede">Короткий фильм: от зависшей операции до предложения.</p>
+          <h2 id="film-title">Пять минут о продукте</h2>
+          <p class="lede">Короткий фильм: от зависшей операции до предложения. Субтитры включаются в плеере.</p>
         </div>
         <div class="film-frame">
-          <img class="film-poster" data-testid="site-film-poster" src="film/stills/01-c0-stuck.png" alt="Кадр из фильма-презентации" width="1920" height="1080"><p class="film-soon">Новая версия фильма готовится и появится здесь</p>
+          <video id="site-film" data-testid="site-film" controls preload="none" playsinline
+                 poster="film/stills/01-c0-stuck.png" width="1920" height="1080">
+            <source src="video/ecupis-film.mp4" type="video/mp4">
+            <track kind="subtitles" src="video/ecupis-film.vtt" srclang="ru" label="Русские субтитры">
+          </video>
         </div>
-        <p class="foot">Обновлённый фильм с субтитрами будет опубликован на этой странице.</p>
+        <p class="foot">Видео, постер и дорожка субтитров — локальные файлы, без сети.</p>
       </div>
     </section>
 
@@ -174,7 +178,7 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">06 · Новые услуги</p>
-          <h2 id="new-modules-title">Четыре новые B2B-услуги на том же ядре</h2>
+          <h2 id="new-modules-title">Новые B2B-услуги на том же ядре</h2>
           <p class="lede">Новые источники дохода ЕЦУПИС на том же ядре. Ни одна услуга не подталкивает к ставкам.</p>
         </div>
         <div class="module-grid" id="new-modules-body" data-testid="module-grid">
