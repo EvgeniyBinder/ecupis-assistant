@@ -1,7 +1,8 @@
 /*
- * Поведение страницы продукта: заготовки секций из content.json, список источников
- * из sources.json и кнопка «Обсудить на встрече». Никаких внешних запросов:
- * оба JSON лежат рядом с index.html, пути относительные.
+ * Поведение страницы продукта: список источников из sources.json и кнопка
+ * «Обсудить на встрече». Разделы из film/script.json подставляет renderPage:
+ * site/build.mjs при сборке dist/site/ и scripts/serve.mjs в dev-режиме.
+ * Никаких внешних запросов: JSON лежит рядом с index.html, путь относительный.
  */
 (function () {
   'use strict';
@@ -11,23 +12,6 @@
       if (!res.ok) throw new Error(name + ': HTTP ' + res.status);
       return res.json();
     }).catch(function () { return null; });
-  }
-
-  function renderItems(sectionId, bodyId, items) {
-    const section = document.getElementById(sectionId);
-    const body = document.getElementById(bodyId);
-    if (!section || !body || !Array.isArray(items) || !items.length) return;
-    for (const item of items) {
-      const box = document.createElement('div');
-      box.className = 'placeholder-item';
-      const title = document.createElement('h3');
-      title.textContent = String((item && item.title) || '');
-      const text = document.createElement('p');
-      text.textContent = String((item && item.text) || '');
-      box.append(title, text);
-      body.appendChild(box);
-    }
-    section.hidden = false;
   }
 
   function renderSources(entries) {
@@ -67,11 +51,6 @@
     });
   }
 
-  loadJson('content.json').then(function (content) {
-    if (!content) return;
-    renderItems('new-modules', 'new-modules-body', content.newModules);
-    renderItems('outcomes', 'outcomes-body', content.outcomes);
-  });
   loadJson('sources.json').then(function (data) {
     renderSources(data && data.sources);
   });

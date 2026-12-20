@@ -162,12 +162,72 @@ p { margin: 0; text-wrap: pretty; }
 .ic-monitor { --ic: url("film/icons/monitor.svg"); }
 .ic-messages { --ic: url("film/icons/messages-square.svg"); }
 
-/* 7–8. Заготовки секций */
-.placeholder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.placeholder-item { padding: 24px; border-radius: var(--r-2); border: 1px solid var(--hairline); background: var(--surface-1); }
-.placeholder-item p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--text-mid); }
+/* 6. Новые услуги: карточки модулей из film/script.json */
+.module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.module-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 28px;
+  border-radius: var(--r-2); border: 1px solid var(--hairline);
+  background: var(--surface-1); box-shadow: var(--shadow-1);
+}
+.module-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.module-n { font-size: 14px; font-weight: var(--w-bold); letter-spacing: .08em; color: var(--mint); font-variant-numeric: tabular-nums; }
+.module-tag {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px;
+  border: 1px solid var(--hairline-strong); border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--text-mid); font-size: 12px; font-weight: var(--w-medium);
+}
+.module-card h3 { font-size: clamp(20px, 2vw, 26px); }
+.module-desc { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--mint); }
+.module-rows { margin: 24px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
+.module-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.module-row dt { font-size: 13px; font-weight: var(--w-medium); color: var(--text-low); }
+.module-row dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-hi); }
+.module-ref {
+  margin-top: auto; padding: 18px; border-radius: var(--r-1);
+  border: 1px solid var(--hairline); background: var(--surface-2);
+}
+.ref-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: var(--w-semibold); color: var(--text-low); }
+.module-ref p { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text-mid); }
+.module-src {
+  display: inline-block; margin-top: 12px; font-size: 13px; line-height: 1.4;
+  font-weight: var(--w-medium); color: var(--mint); text-decoration: none;
+  border-bottom: 1px solid var(--hairline-strong); overflow-wrap: anywhere;
+}
+.module-src:hover { color: var(--text-hi); }
+.section-label { display: flex; align-items: center; margin-top: 24px; font-size: 13px; color: var(--text-low); }
 
-/* 9. Как начать */
+/* 7. Таблица «было → стало» из c5-after */
+.compare { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.compare th {
+  padding: 0 20px 16px; text-align: left; border-bottom: 1px solid var(--hairline-strong);
+  font-size: 12px; font-weight: var(--w-semibold); letter-spacing: .18em; text-transform: uppercase; color: var(--text-low);
+}
+.compare th:nth-child(1) { width: 24%; }
+.compare th:nth-child(2) { width: 36%; }
+.compare th:nth-child(3) { width: 40%; }
+.compare td {
+  padding: 20px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+  font-size: clamp(15px, 1.3vw, 18px); line-height: 1.4; overflow-wrap: anywhere;
+}
+.compare tr:hover td { background: var(--surface-1); }
+.compare-who { font-weight: var(--w-semibold); color: var(--text-hi); }
+.compare-before { color: var(--text-low); font-weight: var(--w-regular); }
+.compare-after { color: var(--text-hi); font-weight: var(--w-medium); }
+.tick {
+  display: inline-block; position: relative; width: 18px; height: 18px; margin-right: 12px;
+  vertical-align: middle; border-radius: var(--r-pill); background: var(--mint-glow);
+}
+.tick::after {
+  content: ""; position: absolute; left: 4px; top: 5px; width: 9px; height: 5px;
+  border-left: 2px solid var(--mint); border-bottom: 2px solid var(--mint); transform: rotate(-45deg);
+}
+.compare-note {
+  margin-top: 22px; padding: 14px 18px; border-left: 2px solid var(--amber);
+  border-radius: 0 var(--r-1) var(--r-1) 0; background: var(--surface-1);
+  font-size: 14px; line-height: 1.5; color: var(--text-mid);
+}
+
+/* 8. Как начать */
 .steps { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .steps li { padding: 26px; border-radius: var(--r-2); border: 1px solid var(--hairline); background: var(--surface-1); }
 .steps h3 { margin-top: 18px; }
@@ -175,7 +235,7 @@ p { margin: 0; text-wrap: pretty; }
 .step-n { font-size: 14px; font-weight: var(--w-bold); color: var(--mint); font-variant-numeric: tabular-nums; }
 .meet-note { margin-top: 18px; font-size: 15px; color: var(--mint); }
 
-/* 10. Источники */
+/* 9. Источники */
 .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .sources li { font-size: 14px; line-height: 1.45; color: var(--text-mid); overflow-wrap: anywhere; }
 .sources a { color: var(--text-hi); text-decoration: none; border-bottom: 1px solid var(--hairline-strong); }
@@ -189,7 +249,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 1000px) {
   .try-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .phone { margin: 0 auto; }
-  .team-grid, .channel-grid, .placeholder-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid, .channel-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .topnav { display: none; }
@@ -197,7 +257,8 @@ p { margin: 0; text-wrap: pretty; }
   .section-head { margin-bottom: 32px; }
   .hero-inner { padding-top: 72px; padding-bottom: 80px; }
   .demo-badge { margin-bottom: 32px; }
-  .team-grid, .channel-grid, .placeholder-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .team-grid, .channel-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .module-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
@@ -212,7 +273,28 @@ p { margin: 0; text-wrap: pretty; }
   .matrix th { padding: 0 6px 12px; font-size: 10px; letter-spacing: .1em; }
   .matrix td { padding: 12px 6px; font-size: 13px; }
   .dot { width: 6px; height: 6px; margin-right: 6px; }
-  .channel-card, .steps li, .placeholder-item { padding: 20px; }
+  .channel-card, .steps li { padding: 20px; }
+  .module-card { padding: 20px; }
+  .module-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .module-rows { margin-top: 18px; }
+  .module-ref { margin-top: 18px; padding: 16px; }
+
+  /* На телефоне таблица «было → стало» превращается в карточки без горизонтальной прокрутки. */
+  .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+  .compare thead { display: none; }
+  .compare tr {
+    margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--hairline);
+    border-radius: var(--r-2); background: var(--surface-1);
+  }
+  .compare td { padding: 0; border: 0; font-size: 15px; }
+  .compare tr:hover td { background: transparent; }
+  .compare-who { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--hairline); font-size: 17px; }
+  .compare td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 4px;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    font-weight: var(--w-semibold); color: var(--text-low);
+  }
+  .compare-before { margin-bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

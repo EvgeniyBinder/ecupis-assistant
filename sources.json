@@ -49,6 +49,55 @@
       "url": "prototype/index.html",
       "date": "19.12.2026",
       "label": "оценка"
+    },
+    {
+      "id": "r5-modules",
+      "title": "Внутренний отчёт docs/research/05 (G1): 12 мировых систем, таблица пробелов, 4 B2B-модуля и ориентиры пилота; эффекты — оценка",
+      "url": "docs/research/05_new_services_global.md",
+      "date": "20.12.2026",
+      "label": "оценка"
+    },
+    {
+      "id": "ksa-cdb",
+      "title": "Kansspelautoriteit (Нидерланды): требования к контрольной базе данных оператора CDB и интеграционное тестирование",
+      "url": "https://kansspelautoriteit.nl/inrichten-en-beheren-controledatabank",
+      "date": "20.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "spelpaus-api",
+      "title": "Spelpaus.se (Швеция): API для лицензиатов — проверка самоисключения при входе и перед маркетинговыми сообщениями",
+      "url": "https://www.spelpaus.se/sa-har-fungerar-det/anslutningsinformation/",
+      "date": "20.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "govbr-refunds",
+      "title": "Министерство юстиции Бразилии: временная мера от 25.09.2026 о запрете bets и массовом возврате остатков игрокам через банки",
+      "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/governo-federal-proibe-bets-em-todo-o-pais-e-lanca-pacote-de-protecao-as-familias-endividadas-1",
+      "date": "20.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "gov-1880r-max",
+      "title": "Распоряжение Правительства РФ от 12.07.2025 № 1880-р об операторе национального мессенджера на базе цифровой платформы MAX (PDF)",
+      "url": "http://static.government.ru/media/files/DCgpwgBI8FIIgpNbG6JCeuymZV5O5L08.pdf",
+      "date": "20.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "max-dev-docs",
+      "title": "Документация MAX для партнёров: подключение мини-приложений к чат-ботам (HTML/JS, MAX Bridge, хостинг VK Cloud)",
+      "url": "https://dev.max.ru/docs/webapps/introduction/",
+      "date": "20.12.2026",
+      "label": "подтверждено"
+    },
+    {
+      "id": "br-presskickoff",
+      "title": "Рейтинг Букмекеров: Единый ЦУПИС обновил фирменный стиль (цифры пресс-завтрака компании)",
+      "url": "https://bookmaker-ratings.ru/news/ediny-j-tsupis-obnovil-firmenny-j-stil/",
+      "date": "03.09.2025",
+      "label": "отраслевой источник"
     }
   ]
 }

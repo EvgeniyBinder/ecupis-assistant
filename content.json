@@ -1,7 +1,5 @@
 {
-  "_note": "Заготовка для следующей задачи (G6): newModules и outcomes — массивы объектов {title, text}. Пока они пусты, одноимённые секции страницы скрыты. sourceIds — только источники фактов, которые есть на странице; site/sources.json собирается из deck/sources.json и film/sources.json скриптом site/build.mjs.",
-  "newModules": [],
-  "outcomes": [],
+  "_note": "Настройки страницы: sourceIds — только источники фактов, которые есть на странице; site/sources.json и разделы из film/script.json собирает site/build.mjs (в dist/site/) и scripts/serve.mjs (в dev-режиме). Переопределений текстов здесь нет.",
   "sourceIds": [
     "plan",
     "r1-features",
@@ -9,6 +7,13 @@
     "cupis-fraud",
     "ved-max",
     "rustore-app",
-    "prototype"
+    "prototype",
+    "r5-modules",
+    "ksa-cdb",
+    "spelpaus-api",
+    "govbr-refunds",
+    "gov-1880r-max",
+    "max-dev-docs",
+    "br-presskickoff"
   ]
 }

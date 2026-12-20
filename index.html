@@ -20,6 +20,7 @@
         <a href="#film">Фильм</a>
         <a href="#try">Приложение</a>
         <a href="#team">Команде ЕЦУПИС</a>
+        <a href="#new-modules">Новые услуги</a>
         <a href="#start">Как начать</a>
       </nav>
     </div>
@@ -133,8 +134,8 @@
             <tr><td><span class="dot amber"></span>Отвалы идентификации</td><td><span class="dot mint"></span>Помощник завершения проверки</td></tr>
             <tr><td><span class="dot amber"></span>Фишинг и блокировки</td><td><span class="dot mint"></span>Проверка канала, статус проверки</td></tr>
             <tr><td><span class="dot amber"></span>Сбои партнёров</td><td><span class="dot mint"></span>Панель качества интеграций</td></tr>
-            <tr><td><span class="dot amber"></span>Зависимость от выручки</td><td><span class="dot mint"></span>Доведение платежей и B2B-модуль</td></tr>
-            <tr><td><span class="dot amber"></span>Регуляторика и каналы</td><td><span class="dot mint"></span>Веб-ядро, вход в лимиты</td></tr>
+            <tr><td><span class="dot amber"></span>Зависимость от выручки</td><td><span class="dot mint"></span>Новые B2B-услуги для партнёров</td></tr>
+            <tr><td><span class="dot amber"></span>Требования регулятора</td><td><span class="dot mint"></span>Статус защиты и вход в лимиты</td></tr>
           </tbody>
         </table>
       </div>
@@ -168,27 +169,115 @@
       </div>
     </section>
 
-    <!-- 7–8. Заготовки: появятся, когда site/content.json заполнят в следующей задаче -->
-    <section class="section placeholder" id="new-modules" aria-labelledby="new-modules-title" hidden>
+    <!-- 6. Новые услуги: карточки, строки и ориентиры из film/script.json (c5-modules, c5-n*) -->
+    <section class="section" id="new-modules" aria-labelledby="new-modules-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">06 · Развитие</p>
-          <h2 id="new-modules-title">Новые модули</h2>
+          <p class="eyebrow">06 · Новые услуги</p>
+          <h2 id="new-modules-title">Четыре новые B2B-услуги на том же ядре</h2>
+          <p class="lede">Новые источники дохода ЕЦУПИС на том же ядре. Ни одна услуга не подталкивает к ставкам.</p>
         </div>
-        <div class="placeholder-grid" id="new-modules-body"></div>
-      </div>
-    </section>
-    <section class="section placeholder" id="outcomes" aria-labelledby="outcomes-title" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">07 · После внедрения</p>
-          <h2 id="outcomes-title">Что изменится</h2>
+        <div class="module-grid" id="new-modules-body" data-testid="module-grid">
+          <article class="module-card" data-testid="module-card">
+            <div class="module-top">
+              <span class="module-n">01</span>
+              <span class="module-tag">Платят букмекеры и банки</span>
+            </div>
+            <h3>Качество партнёров</h3>
+            <p class="module-desc">Где и почему сбоят платежи</p>
+            <dl class="module-rows">
+            <div class="module-row"><dt>Что делает</dt><dd>Показывает отказы и сроки по каждому партнёру</dd></div>
+            <div class="module-row"><dt>Кто платит</dt><dd>Букмекеры и банки — подписка на аналитику</dd></div>
+            <div class="module-row"><dt>Метрика пилота</dt><dd>Доля отклонённых платежей, время устранения сбоя</dd></div>
+            </dl>
+            <div class="module-ref">
+              <span class="ref-label">Ориентир и источник</span>
+              <p>Ориентир: обязательный тест интеграции с регулятором, Нидерланды</p>
+              <a class="module-src" data-testid="module-ref-link" data-source-id="ksa-cdb" href="https://kansspelautoriteit.nl/inrichten-en-beheren-controledatabank" rel="noopener noreferrer">Kansspelautoriteit (Нидерланды): требования к контрольной базе данных оператора CDB и интеграционное тестирование →</a>
+            </div>
+          </article>
+          <article class="module-card" data-testid="module-card">
+            <div class="module-top">
+              <span class="module-n">02</span>
+              <span class="module-tag">Платят букмекеры</span>
+            </div>
+            <h3>Щит самоограничения</h3>
+            <p class="module-desc">Никакого промо тем, кто себя ограничил</p>
+            <dl class="module-rows">
+            <div class="module-row"><dt>Что делает</dt><dd>Проверяет статус защиты перед каждой рассылкой</dd></div>
+            <div class="module-row"><dt>Кто платит</dt><dd>Букмекеры — подписка на проверки</dd></div>
+            <div class="module-row"><dt>Метрика пилота</dt><dd>Доля рассылок с проверкой статуса</dd></div>
+            </dl>
+            <div class="module-ref">
+              <span class="ref-label">Ориентир и источник</span>
+              <p>Ориентир: отдельный маркетинговый API реестра самоисключения, Швеция</p>
+              <a class="module-src" data-testid="module-ref-link" data-source-id="spelpaus-api" href="https://www.spelpaus.se/sa-har-fungerar-det/anslutningsinformation/" rel="noopener noreferrer">Spelpaus.se (Швеция): API для лицензиатов — проверка самоисключения при входе и перед маркетинговыми сообщениями →</a>
+            </div>
+          </article>
+          <article class="module-card" data-testid="module-card">
+            <div class="module-top">
+              <span class="module-n">03</span>
+              <span class="module-tag">Платят букмекеры и банки</span>
+            </div>
+            <h3>Сверка и возврат средств</h3>
+            <p class="module-desc">Остатки сходятся, возвраты — по реестру</p>
+            <dl class="module-rows">
+            <div class="module-row"><dt>Что делает</dt><dd>Сверяет остатки и готовит реестр возвратов</dd></div>
+            <div class="module-row"><dt>Кто платит</dt><dd>Букмекеры и банки — плата за сверку</dd></div>
+            <div class="module-row"><dt>Метрика пилота</dt><dd>Время до готового реестра возвратов</dd></div>
+            </dl>
+            <div class="module-ref">
+              <span class="ref-label">Ориентир и источник</span>
+              <p>Ориентир: Бразилия — возврат остатков игрокам через банки</p>
+              <a class="module-src" data-testid="module-ref-link" data-source-id="govbr-refunds" href="https://www.gov.br/mj/pt-br/assuntos/noticias/governo-federal-proibe-bets-em-todo-o-pais-e-lanca-pacote-de-protecao-as-familias-endividadas-1" rel="noopener noreferrer">Министерство юстиции Бразилии: временная мера от 25.09.2026 о запрете bets и массовом возврате остатков игрокам через банки →</a>
+            </div>
+          </article>
+          <article class="module-card" data-testid="module-card">
+            <div class="module-top">
+              <span class="module-n">04</span>
+              <span class="module-tag">Платят букмекеры и банки</span>
+            </div>
+            <h3>Официальный виджет статуса</h3>
+            <p class="module-desc">Статус перевода на сайте партнёра и в MAX</p>
+            <dl class="module-rows">
+            <div class="module-row"><dt>Что делает</dt><dd>Статус перевода и проверка контакта на месте</dd></div>
+            <div class="module-row"><dt>Кто платит</dt><dd>Букмекеры и банки — подписка на виджет</dd></div>
+            <div class="module-row"><dt>Метрика пилота</dt><dd>Доля проверок без обращения в поддержку</dd></div>
+            </dl>
+            <div class="module-ref">
+              <span class="ref-label">Ориентир и источник</span>
+              <p>Канал: мини-приложение в национальном мессенджере MAX</p>
+              <a class="module-src" data-testid="module-ref-link" data-source-id="gov-1880r-max" href="http://static.government.ru/media/files/DCgpwgBI8FIIgpNbG6JCeuymZV5O5L08.pdf" rel="noopener noreferrer">Распоряжение Правительства РФ от 12.07.2025 № 1880-р об операторе национального мессенджера на базе цифровой платформы MAX (PDF) →</a>
+            </div>
+          </article>
         </div>
-        <div class="placeholder-grid" id="outcomes-body"></div>
+        <p class="section-label" data-testid="revenue-note"><span class="dot amber"></span>Модель дохода — оценка, проверяется пилотом</p>
       </div>
     </section>
 
-    <!-- 9. Как начать -->
+    <!-- 7. Что изменится после внедрения: таблица «было → стало» из c5-after -->
+    <section class="section" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">07 · После внедрения</p>
+          <h2 id="outcomes-title">Что изменится после внедрения</h2>
+          <p class="lede">Пять ролей — от игрока до бизнеса ЕЦУПИС. Картина «было → стало», без обещаний эффекта.</p>
+        </div>
+        <table class="compare" data-testid="compare-table">
+          <thead><tr><th scope="col">Для кого</th><th scope="col">Было</th><th scope="col">Станет</th></tr></thead>
+          <tbody>
+            <tr><td class="compare-who">Игрок</td><td class="compare-before" data-label="Было"><span class="dot amber"></span>«Ожидайте» без срока</td><td class="compare-after" data-label="Станет"><span class="tick" aria-hidden="true"></span>Этап, срок и ответственный</td></tr>
+            <tr><td class="compare-who">Поддержка</td><td class="compare-before" data-label="Было"><span class="dot amber"></span>Повторные вопросы «где деньги»</td><td class="compare-after" data-label="Станет"><span class="tick" aria-hidden="true"></span>Готовая карточка со сроком и историей</td></tr>
+            <tr><td class="compare-who">Партнёры</td><td class="compare-before" data-label="Было"><span class="dot amber"></span>Узнают о сбоях из жалоб</td><td class="compare-after" data-label="Станет"><span class="tick" aria-hidden="true"></span>Видят отказы и чинят интеграцию</td></tr>
+            <tr><td class="compare-who">Регулятор</td><td class="compare-before" data-label="Было"><span class="dot amber"></span>Точечные проверки самозапрета</td><td class="compare-after" data-label="Станет"><span class="tick" aria-hidden="true"></span>Журнал статусов защиты и возвратов</td></tr>
+            <tr><td class="compare-who">Бизнес ЕЦУПИС</td><td class="compare-before" data-label="Было"><span class="dot amber"></span>Доход — комиссия с переводов ставок</td><td class="compare-after" data-label="Станет"><span class="tick" aria-hidden="true"></span>Плюс подписки партнёров на B2B-услуги</td></tr>
+          </tbody>
+        </table>
+        <p class="compare-note" data-testid="compare-note">Эффект — гипотеза: проверяем пилотом с контрольной группой</p>
+      </div>
+    </section>
+
+    <!-- 8. Как начать -->
     <section class="section" id="start" aria-labelledby="start-title">
       <div class="wrap">
         <div class="section-head">
@@ -206,7 +295,7 @@
       </div>
     </section>
 
-    <!-- 10. Источники -->
+    <!-- 9. Источники -->
     <section class="section" id="sources" aria-labelledby="sources-title">
       <div class="wrap">
         <div class="section-head">
