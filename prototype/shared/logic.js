@@ -288,14 +288,13 @@
     const at = nowDate(now);
     const overdue = isOverdue(op, status, at);
     const updated = parseDate(op.updatedAt);
+    // Ожидаемый конец этапа: updatedAt + etaHours. Нужен карточке оператора, чтобы показать срок словами.
+    const due = typeof status.etaHours === 'number' && isFinite(status.etaHours) && updated
+      ? new Date(updated.getTime() + status.etaHours * 3600000)
+      : null;
     let etaText = 'ожидание не требуется';
-    if (typeof status.etaHours === 'number' && isFinite(status.etaHours) && updated) {
-      if (overdue) {
-        etaText = 'срок прошёл — можно передать оператору';
-      } else {
-        const expected = new Date(updated.getTime() + status.etaHours * 3600000);
-        etaText = 'ожидаем до ' + formatDateRu(expected);
-      }
+    if (due) {
+      etaText = overdue ? 'срок прошёл — можно передать оператору' : 'ожидаем до ' + formatDateRu(due);
     }
 
     return {
@@ -306,10 +305,33 @@
       state: status.state,
       timeline,
       etaText,
+      etaDueAt: due ? due.toISOString() : null,
       overdue,
       canEscalate: status.canEscalate === true || overdue,
       secureFlow: status.secureFlow === true
     };
+  }
+
+  // Операция для карточки «Что с моими деньгами» на главной игрока.
+  // Первой идёт операция, которой нужно внимание: с истёкшим сроком этапа (раньше истёкший — первым),
+  // затем та, где нужно действие игрока или платёж не прошёл (свежее — первым).
+  // Если таких нет — последняя операция по дате создания.
+  function pickAttentionOperation(operations, catalog, now) {
+    const list = (Array.isArray(operations) ? operations : []).filter(isObject);
+    if (!list.length) return null;
+    const statusCatalog = catalogOr(catalog, 'statusCatalog');
+    const at = nowDate(now);
+
+    const ranked = list.map((op) => {
+      const status = isObject(statusCatalog[op.statusCode]) ? statusCatalog[op.statusCode] : {};
+      const overdue = isOverdue(op, status, at);
+      const due = overdue ? parseDate(op.updatedAt).getTime() + status.etaHours * 3600000 : 0;
+      const needsAction = !overdue && (status.state === 'needs_user' || status.state === 'failed');
+      const created = parseDate(op.createdAt);
+      return { op, rank: overdue ? 0 : needsAction ? 1 : 2, due, created: created ? created.getTime() : 0 };
+    });
+    ranked.sort((a, b) => a.rank - b.rank || (a.rank === 0 ? a.due - b.due : b.created - a.created) || String(a.op.id).localeCompare(String(b.op.id)));
+    return ranked[0].op;
   }
 
   function diagnoseIdentification(answers, exitPoints) {
@@ -626,6 +648,7 @@
     redactSensitive,
     classifyIntent,
     explainOperation,
+    pickAttentionOperation,
     diagnoseIdentification,
     buildTicketFromChat,
     checkContact,

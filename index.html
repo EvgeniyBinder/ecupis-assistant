@@ -8,7 +8,21 @@
   <meta name="theme-color" content="#040d09">
   <title>Помощник ЕЦУПИС — сервисный слой над Кошельком (ДЕМО)</title>
   <meta name="description" content="Демо-страница продукта: фильм, живое приложение игрока и материалы для команды ЕЦУПИС. Все данные вымышленные.">
-  <link rel="icon" href="data:,">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Помощник ЕЦУПИС">
+  <meta property="og:title" content="Помощник ЕЦУПИС — сервисный слой над Кошельком ЦУПИС (ДЕМО)">
+  <meta property="og:description" content="Сервисный слой над Кошельком ЦУПИС: фильм, живое демо-приложение и материалы для команды. Все данные вымышленные.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://evgeniybinder.github.io/ecupis-assistant/">
+  <meta property="og:image" content="https://evgeniybinder.github.io/ecupis-assistant/og/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Помощник ЕЦУПИС: сервисный слой над Кошельком, демо-экран приложения">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="film/tokens.css">
   <link rel="stylesheet" href="site.css">
 </head>
@@ -30,15 +44,28 @@
     <!-- 1. Первый экран -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
-        <span class="demo-badge" data-testid="site-demo-banner">ДЕМО · вымышленные данные</span>
-        <p class="eyebrow">Сервисный слой · ответственная игра</p>
-        <h1 id="hero-title">Сервисный слой<br>над Кошельком ЦУПИС</h1>
-        <p class="hero-lede">Одно ядро связывает игрока, оператора и партнёров. Мы не заменяем Кошелёк, «Ответственную игру» и антифрод — добавляем слой поверх них.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#film">Смотреть фильм · 5 мин</a>
-          <a class="btn ghost" href="#try">Открыть приложение</a>
+        <div class="hero-copy">
+          <span class="demo-badge" data-testid="site-demo-banner">ДЕМО · вымышленные данные</span>
+          <p class="eyebrow">Сервисный слой · ответственная игра</p>
+          <h1 id="hero-title">Сервисный слой<br>над Кошельком ЦУПИС</h1>
+          <p class="hero-lede">Одно ядро связывает игрока, оператора и партнёров. Мы не заменяем Кошелёк, «Ответственную игру» и антифрод — добавляем слой поверх них.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#film">Смотреть фильм · 5 мин</a>
+            <a class="btn ghost" href="#try">Открыть приложение</a>
+          </div>
+          <p class="hero-meta">Фильм, живое демо-приложение и материалы для команды — на одной странице.</p>
         </div>
-        <p class="hero-meta">Фильм, живое демо-приложение и материалы для команды — на одной странице.</p>
+        <div class="hero-visual">
+          <div class="hero-phone">
+            <picture>
+              <source srcset="og/hero-screen.webp" type="image/webp">
+              <img data-testid="hero-screen" src="og/hero-screen.png" width="600" height="1298"
+                   fetchpriority="high" decoding="async"
+                   alt="Демо-экран приложения: статус операции, этапы проверки и передача обращения оператору">
+            </picture>
+            <span class="hero-phone-demo" aria-hidden="true">ДЕМО</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -52,12 +79,38 @@
         </div>
         <div class="film-frame">
           <video id="site-film" data-testid="site-film" controls preload="none" playsinline
-                 poster="film/stills/01-c0-stuck.png" width="1920" height="1080">
-            <source src="video/ecupis-film.mp4" type="video/mp4">
+                 poster="video/poster.jpg" width="1920" height="1080">
+            <source id="film-source" data-testid="film-source" src="video/ecupis-film-hd.mp4" type="video/mp4">
             <track kind="subtitles" src="video/ecupis-film.vtt" srclang="ru" label="Русские субтитры">
           </video>
         </div>
-        <p class="foot">Видео, постер и дорожка субтитров — локальные файлы, без сети.</p>
+        <div class="film-tools" data-testid="film-tools">
+          <div class="quality" role="group" aria-label="Качество видео">
+            <span class="tools-label" id="quality-label">Качество</span>
+            <button type="button" class="quality-btn" data-testid="quality-hd" data-quality="hd" aria-pressed="true">HD 1080p · 31 МБ</button>
+            <button type="button" class="quality-btn" data-testid="quality-light" data-quality="light" aria-pressed="false">Облегчённая 720p · 13 МБ</button>
+          </div>
+          <p class="slow-note" id="slow-note" data-testid="slow-note" role="status" hidden>
+            Сеть медленная — включили облегчённую версию (720p)
+            <button type="button" class="link-btn" id="back-to-hd" data-testid="back-to-hd">Вернуть HD</button>
+          </p>
+          <nav class="chapters" aria-labelledby="chapters-title">
+            <p class="tools-label" id="chapters-title">Главы фильма</p>
+            <ol class="chapters-list" data-testid="chapters-list">
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="0"><span class="chapter-time">0:00</span> Открытие</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="20.045"><span class="chapter-time">0:20</span> Масштаб и сильные стороны</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="41.943"><span class="chapter-time">0:41</span> Шесть проблем</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="101.982"><span class="chapter-time">1:41</span> Решение</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="120.364"><span class="chapter-time">2:00</span> История одного игрока</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="158.206"><span class="chapter-time">2:38</span> Новые услуги</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="205.828"><span class="chapter-time">3:25</span> Что изменится</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="219.237"><span class="chapter-time">3:39</span> Измерение и риски</a></li>
+            <li><a class="chapter-link" data-testid="chapter-link" href="#film" data-time="254.801"><span class="chapter-time">4:14</span> Предложение</a></li>
+            </ol>
+          </nav>
+          <p class="foot">Если видео подтормаживает, выберите облегчённую версию.</p>
+        </div>
+        <!--/film-tools-->
       </div>
     </section>
 
@@ -72,7 +125,7 @@
         <div class="try-grid">
           <div class="phone-wrap">
             <div class="phone">
-              <iframe id="app-frame" data-testid="app-frame" src="prototype/client/" title="Демо-приложение игрока"></iframe>
+              <iframe id="app-frame" data-testid="app-frame" data-src="prototype/client/" title="Демо-приложение игрока"></iframe>
             </div>
             <a class="open-alone" href="prototype/client/">Открыть отдельно →</a>
           </div>
@@ -108,15 +161,15 @@
         </div>
         <div class="team-grid">
           <a class="team-card" href="prototype/operator/">
-            <img src="media/operator-pilot.png" alt="Снимок экрана: консоль оператора с результатами пилота" loading="lazy" width="1440" height="900">
+            <img src="media/operator-pilot.png" alt="Снимок экрана: консоль оператора с результатами пилота" loading="lazy" decoding="async" width="1440" height="900">
             <div class="team-body"><h3>Консоль оператора</h3><p>Структурированное обращение, очередь по срокам и результаты пилота.</p><span class="card-go">Открыть →</span></div>
           </a>
           <a class="team-card" href="prototype/b2b/">
-            <img src="media/b2b-table-panel.png" alt="Снимок экрана: панель качества интеграций партнёров" loading="lazy" width="1440" height="900">
+            <img src="media/b2b-table-panel.png" alt="Снимок экрана: панель качества интеграций партнёров" loading="lazy" decoding="async" width="1440" height="900">
             <div class="team-body"><h3>Панель партнёров</h3><p>Качество интеграций и места, где требуется внимание.</p><span class="card-go">Открыть →</span></div>
           </a>
           <a class="team-card" href="prototype/roi/">
-            <img src="media/roi-example.png" alt="Снимок экрана: калькулятор пилота с вводом исходных данных" loading="lazy" width="1440" height="900">
+            <img src="media/roi-example.png" alt="Снимок экрана: калькулятор пилота с вводом исходных данных" loading="lazy" decoding="async" width="1440" height="900">
             <div class="team-body"><h3>Калькулятор пилота</h3><p>Открытая формула и числа, которые подставит владелец данных.</p><span class="card-go">Открыть →</span></div>
           </a>
         </div>
@@ -138,7 +191,7 @@
             <tr><td><span class="dot amber"></span>Отвалы идентификации</td><td><span class="dot mint"></span>Помощник завершения проверки</td></tr>
             <tr><td><span class="dot amber"></span>Фишинг и блокировки</td><td><span class="dot mint"></span>Проверка канала, статус проверки</td></tr>
             <tr><td><span class="dot amber"></span>Сбои партнёров</td><td><span class="dot mint"></span>Панель качества интеграций</td></tr>
-            <tr><td><span class="dot amber"></span>Зависимость от выручки</td><td><span class="dot mint"></span>Новые B2B-услуги для партнёров</td></tr>
+            <tr><td><span class="dot amber"></span>Зависимость от букмекеров</td><td><span class="dot mint"></span>Новые B2B-услуги для партнёров</td></tr>
             <tr><td><span class="dot amber"></span>Требования регулятора</td><td><span class="dot mint"></span>Статус защиты и вход в лимиты</td></tr>
           </tbody>
         </table>
@@ -319,6 +372,7 @@
     </div>
   </footer>
 
+  <script src="player.js"></script>
   <script src="site.js"></script>
 </body>
 </html>

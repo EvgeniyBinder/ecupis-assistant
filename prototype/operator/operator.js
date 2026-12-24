@@ -121,6 +121,7 @@
       const row = el('tr');
       row.id = 'ticket-row-' + ticket.id;
       row.dataset.ticket = ticket.id;
+      if (ticket.id === state.selectedId) row.classList.add('is-open');
       if (ticket.standNew) {
         row.dataset.standNew = 'true';
         row.style.background = 'var(--accent-soft)';
@@ -286,6 +287,22 @@
     list.appendChild(el('dd', '', value));
   }
 
+  // Структурированная карточка: обращение пришло из помощника с собранными полями
+  // (missing, transcript, collected), а не из демо-набора с одним описанием.
+  function isStructured(ticket) {
+    return Array.isArray(ticket.missing) || Array.isArray(ticket.transcript) ||
+      (ticket.collected && typeof ticket.collected === 'object');
+  }
+
+  // Срок текущего этапа словами: когда ожидается переход дальше и как давно он истёк.
+  function stageDueText(info) {
+    if (!info.etaDueAt) return '';
+    const due = logic.formatDateRu(info.etaDueAt);
+    if (!info.overdue) return 'ожидаем до ' + due;
+    const lateMin = Math.round((nowMs - new Date(info.etaDueAt).getTime()) / 60000);
+    return 'срок истёк ' + due + (lateMin > 0 ? ' · просрочено на ' + durationText(lateMin) : '');
+  }
+
   function renderOperation(ticket) {
     const block = byId('ticket-operation');
     const body = byId('ticket-operation-body');
@@ -296,30 +313,172 @@
 
     const info = logic.explainOperation(op, data.statusCatalog, data.flows, DEMO_NOW);
     body.appendChild(el('p', 'op-title', info.title));
-    body.appendChild(el('p', '', info.explanation));
+    // Для структурированной карточки пояснение статуса заменяют срок этапа и история обращения.
+    if (!isStructured(ticket)) body.appendChild(el('p', '', info.explanation));
+    body.appendChild(el('p', 'op-headline',
+      (op.type === 'deposit' ? 'Пополнение' : 'Вывод') + ' ' + logic.formatRub(op.amountRub) + ' · ' + op.id + ' · ' + op.bookmaker));
 
     const meta = el('div', 'op-meta');
     meta.appendChild(el('span', 'chip info', 'Ответственная сторона: ' + (RESPONSIBLE[info.responsible] || info.responsible)));
-    meta.appendChild(el('span', 'chip neutral', 'Сумма: ' + logic.formatRub(op.amountRub)));
     if (info.overdue) meta.appendChild(el('span', 'chip danger', 'Срок этапа просрочен'));
     body.appendChild(meta);
 
+    const dueText = stageDueText(info);
     const timeline = el('ul', 'timeline');
     info.timeline.forEach(function (step, index) {
       const item = el('li', step.state === 'done' ? 'done' : step.state === 'current' ? 'current' : '');
       const dot = el('span', 'dot', step.state === 'done' ? '✓' : String(index + 1));
       dot.setAttribute('aria-hidden', 'true');
       item.appendChild(dot);
-      item.appendChild(el('span', '', step.label + (step.state === 'current' ? ' — текущий этап' : '')));
+      const label = el('span', 'step-label', step.label + (step.state === 'current' ? ' — текущий этап' : ''));
+      // Срок текущего этапа — прямо под его названием, чтобы этап и срок читались одной строкой зрения.
+      if (step.state === 'current' && dueText) label.appendChild(el('span', 'stage-note' + (info.overdue ? ' overdue' : ''), dueText));
+      item.appendChild(label);
       timeline.appendChild(item);
     });
     body.appendChild(timeline);
 
+    // Этот блок — признак карточки «как у игрока» для демо-стенда (stand-state.playerCard),
+    // поэтому он есть в каждой карточке с операцией; текст — одним абзацем, чтобы карточка
+    // оставалась компактной.
     const note = el('div', 'op-note');
-    note.appendChild(el('p', 'small muted', 'Что игрок видит в приложении:'));
-    note.appendChild(el('p', '', info.etaText));
-    note.appendChild(el('p', '', info.nextStep));
+    const noteText = el('p');
+    noteText.appendChild(el('span', 'muted', 'Что игрок видит в приложении: '));
+    // При истёкшем сроке подсказка о передаче оператору уже есть в etaText — не дублируем её.
+    noteText.appendChild(document.createTextNode(info.overdue ? info.etaText : info.etaText + '. ' + info.nextStep));
+    note.appendChild(noteText);
     body.appendChild(note);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // История обращения: что игрок уже писал и какие ответы получал
+  // ---------------------------------------------------------------------------------------------
+
+  const SENDERS = { user: 'Игрок', bot: 'Помощник (бот)', operator: 'Оператор' };
+  const SENSITIVE_LABELS = { card: 'номер карты', passport: 'паспорт', code: 'код', password: 'пароль' };
+  const MOSCOW_OFFSET_MS = 3 * 3600000;
+  const DAY_MS = 86400000;
+
+  // Блок «История обращения» создаётся скриптом: разметка страницы общая для всех обращений,
+  // а история есть только у структурированной карточки.
+  function ensureHistoryBlock() {
+    if (byId('ticket-history')) return;
+    const section = el('section', 'panel-block');
+    section.id = 'ticket-history';
+    section.hidden = true;
+    section.appendChild(el('h3', '', 'История обращения'));
+    const caption = el('p', 'small muted');
+    caption.id = 'ticket-history-caption';
+    section.appendChild(caption);
+    const list = el('ul', 'history-list');
+    list.id = 'ticket-history-list';
+    section.appendChild(list);
+    byId('ticket-operation').insertAdjacentElement('afterend', section);
+  }
+
+  // Сообщения истории: переписка по дням (history), а для нового обращения со стенда —
+  // последняя переписка с помощником (transcript).
+  function messagesOf(ticket) {
+    if (!isStructured(ticket)) return [];
+    const source = Array.isArray(ticket.history) && ticket.history.length ? ticket.history : ticket.transcript;
+    return (Array.isArray(source) ? source : []).filter(function (message) {
+      return message && typeof message === 'object' && typeof message.text === 'string' && message.text.trim();
+    });
+  }
+
+  // Номер календарного дня в Москве: для подсчёта дней, в которые писал игрок.
+  function moscowDay(iso) {
+    const time = new Date(iso).getTime();
+    return isFinite(time) ? Math.floor((time + MOSCOW_OFFSET_MS) / DAY_MS) : NaN;
+  }
+
+  function dayWord(n) { return n === 1 ? 'день' : n >= 2 && n <= 4 ? 'дня' : 'дней'; }
+
+  function joinRu(items) {
+    return items.length > 1 ? items.slice(0, -1).join(', ') + ' и ' + items[items.length - 1] : items.join('');
+  }
+
+  // Подзаголовок истории: сколько дней подряд игрок обращался, чтобы было видно повторность.
+  function historyCaption(messages) {
+    const days = [];
+    messages.forEach(function (message) {
+      if (message.from !== 'user' || !message.at) return;
+      const day = moscowDay(message.at);
+      if (!days.includes(day)) days.push(day);
+    });
+    if (days.length < 2 || days.some(function (day) { return !isFinite(day); })) return '';
+    days.sort(function (a, b) { return a - b; });
+    const inRow = days.every(function (day, index) { return index === 0 || day - days[index - 1] === 1; });
+    // Дни перечисляем кратко, если месяц один: «17, 18 и 19 дек.».
+    const stamps = days.map(function (day) {
+      return logic.formatDateRu(new Date(day * DAY_MS - MOSCOW_OFFSET_MS).toISOString()).split(' ');
+    });
+    const months = stamps.map(function (stamp) { return stamp[1].replace(/[^а-яё.]/gi, ''); }).filter(function (month, index, all) { return all.indexOf(month) === index; });
+    const listing = months.length === 1
+      ? joinRu(stamps.map(function (stamp) { return stamp[0]; })) + ' ' + months[0]
+      : joinRu(stamps.map(function (stamp) { return stamp.slice(0, 2).join(' '); }));
+    return 'Игрок писал ' + days.length + ' ' + dayWord(days.length) + (inRow ? ' подряд: ' : ': ') + listing;
+  }
+
+  function renderHistory(ticket) {
+    ensureHistoryBlock();
+    const block = byId('ticket-history');
+    const list = byId('ticket-history-list');
+    const messages = messagesOf(ticket);
+    block.hidden = !messages.length;
+    list.textContent = '';
+    if (!messages.length) return;
+
+    const caption = historyCaption(messages);
+    const captionNode = byId('ticket-history-caption');
+    captionNode.textContent = caption;
+    captionNode.hidden = !caption;
+
+    messages.forEach(function (message) {
+      const item = el('li', message.from === 'bot' ? 'from-bot' : message.from === 'operator' ? 'from-operator' : 'from-player');
+      const meta = el('span', 'history-meta');
+      if (message.at) meta.appendChild(el('span', 'when', logic.formatDateRu(message.at)));
+      meta.appendChild(el('span', 'who', SENDERS[message.from] || 'Участник'));
+      if (message.template) meta.appendChild(el('span', 'chip neutral', 'шаблонный ответ'));
+      // Ссылка на другое обращение — чтобы видна была связь повторных контактов.
+      if (message.ticketId && message.ticketId !== ticket.id) meta.appendChild(el('span', 'ref', message.ticketId));
+      item.appendChild(meta);
+      item.appendChild(el('span', 'history-text', '«' + message.text + '»'));
+      list.appendChild(item);
+    });
+  }
+
+  // Что помощник уже собрал и проверил: явные пункты collected.checks, иначе то, что следует
+  // из собранных полей обращения, созданного на стенде.
+  function checksOf(ticket) {
+    const collected = ticket.collected && typeof ticket.collected === 'object' ? ticket.collected : {};
+    const explicit = Array.isArray(collected.checks)
+      ? collected.checks.filter(function (text) { return typeof text === 'string' && text.trim(); })
+      : [];
+    if (explicit.length) return explicit;
+    const sensitive = Array.isArray(collected.sensitive) ? collected.sensitive : [];
+    const derived = [];
+    if (collected.operationId) derived.push('Номер операции ' + collected.operationId + ' найден в переписке');
+    derived.push(sensitive.length
+      ? 'В переписке есть чувствительные данные (' + joinRu(sensitive.map(function (kind) { return SENSITIVE_LABELS[kind] || kind; })) + ') — в карточке они скрыты'
+      : 'Чувствительных данных в переписке нет');
+    return derived;
+  }
+
+  function renderChecks(ticket, host) {
+    const checks = checksOf(ticket);
+    if (!checks.length) return;
+    host.appendChild(el('p', 'small', 'Проверено помощником:'));
+    const list = el('ul', 'check-list');
+    checks.forEach(function (text) {
+      const item = el('li');
+      const mark = el('span', 'check-mark', '✓');
+      mark.setAttribute('aria-hidden', 'true');
+      item.appendChild(mark);
+      item.appendChild(el('span', '', text));
+      list.appendChild(item);
+    });
+    host.appendChild(list);
   }
 
   function renderCardFields(ticket) {
@@ -340,16 +499,15 @@
     if (!ticket.operationId) {
       missing.appendChild(el('p', 'small', 'Номер операции в обращении не указан — связь с платёжным статусом недоступна.'));
     }
-    const structured = Array.isArray(ticket.missing) || Array.isArray(ticket.transcript) ||
-      (ticket.collected && typeof ticket.collected === 'object');
-    if (!structured) {
+    if (!isStructured(ticket)) {
       missing.appendChild(el('p', 'muted small', 'Данные не заполнены: в демо-обращении нет структурированных полей карточки помощника.'));
-    } else {
-      const fields = Array.isArray(ticket.missing) ? ticket.missing : [];
-      missing.appendChild(el('p', 'muted small', fields.length
-        ? 'Не хватает: ' + fields.join(', ') + '.'
-        : 'Все обязательные поля собраны.'));
+      return;
     }
+    const fields = Array.isArray(ticket.missing) ? ticket.missing : [];
+    missing.appendChild(el('p', 'muted small', fields.length
+      ? 'Не хватает: ' + fields.join(', ') + '.'
+      : 'Все обязательные поля собраны.'));
+    renderChecks(ticket, missing);
   }
 
   function fillPanel(ticket) {
@@ -358,6 +516,7 @@
     setText('ticket-panel-summary', ticket.summary || 'Описание не заполнено');
     setText('ticket-panel-state', 'Состояние: ' + stateLabel(ticket) + ' · срок SLA: ' + slaInfo(ticket).text);
     renderOperation(ticket);
+    renderHistory(ticket);
     renderCardFields(ticket);
     state.suggested = intents[ticket.topic] ? intents[ticket.topic].answer : 'Рекомендуемый ответ для этой темы не задан.';
     setText('ticket-suggest-text', state.suggested);
@@ -370,6 +529,8 @@
     if (!ticket) return;
     state.selectedId = id;
     state.lastFocus = source || document.activeElement;
+    const row = byId('ticket-row-' + id);
+    if (row) row.classList.add('is-open');
     const panel = byId('ticket-panel');
     panel.hidden = false;
     fillPanel(ticket);
@@ -379,6 +540,8 @@
 
   function closePanel() {
     byId('ticket-panel').hidden = true;
+    const opened = state.selectedId ? byId('ticket-row-' + state.selectedId) : null;
+    if (opened) opened.classList.remove('is-open');
     state.selectedId = null;
     if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus();
     reportStandState();

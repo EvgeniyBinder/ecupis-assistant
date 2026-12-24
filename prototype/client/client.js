@@ -458,21 +458,43 @@
   // 1. Главная
   // -------------------------------------------------------------------------------------------
 
+  // Карточка «Что с моими деньгами» ведёт на операцию, которая первой требует внимания:
+  // просроченную, затем ту, где нужно действие игрока; если таких нет — на последнюю.
+  function attentionHint(op) {
+    const info = explain(op);
+    if (info.overdue) return 'Срок этапа истёк — открыть и передать оператору →';
+    if (info.state === 'needs_user') return 'Нужно ваше действие — открыть операцию →';
+    if (info.state === 'failed') return 'Платёж не прошёл — открыть операцию →';
+    return 'Открыть статус операции →';
+  }
+
+  function attentionAria(op) {
+    const info = explain(op);
+    const which = info.overdue ? 'операцию с истёкшим сроком этапа'
+      : info.state === 'needs_user' || info.state === 'failed' ? 'операцию, требующую внимания'
+        : 'последнюю операцию';
+    return 'Что с моими деньгами: открыть ' + which + ' ' + op.id;
+  }
+
   function renderHome() {
     setTabBar('home');
-    const last = sortedOperations()[0];
+    const focus = L.pickAttentionOperation(data.operations, data.statusCatalog, data.DEMO_NOW);
+    const overdue = focus && explain(focus).overdue;
     screen.append(
       el('div', { class: 'stack-tight' },
         el('span', { class: 'eyebrow', text: 'Сервисный помощник' }),
         el('h1', { text: 'Помощник' }),
         el('p', { class: 'lede', text: 'Спокойно разберёмся с платежами, идентификацией и безопасностью.' })
       ),
-      el('a', { class: 'card hero-card', href: '#/ops/' + last.id, 'aria-label': 'Что с моими деньгами: открыть последнюю операцию' },
-        el('div', { class: 'hero-head' }, el('h2', { text: 'Что с моими деньгами' }), stateChip(last)),
-        el('span', { class: 'amount', text: L.formatRub(last.amountRub) }),
-        el('span', { class: 'op-meta', text: typeLabel(last) + ' · ' + last.bookmaker + ' · ' + last.id }),
-        el('span', { class: 'hint', text: 'Открыть статус операции →' })
-      )
+      focus ? el('a', { class: 'card hero-card', href: '#/ops/' + focus.id, testid: 'home-hero', 'aria-label': attentionAria(focus) },
+        el('div', { class: 'hero-head' },
+          el('h2', { text: 'Что с моими деньгами' }),
+          [stateChip(focus), overdue ? chip('Срок этапа истёк', 'warn', 'home-hero-overdue') : null]
+        ),
+        el('span', { class: 'amount', text: L.formatRub(focus.amountRub) }),
+        el('span', { class: 'op-meta', text: typeLabel(focus) + ' · ' + focus.bookmaker + ' · ' + focus.id }),
+        el('span', { class: 'hint', text: attentionHint(focus) })
+      ) : null
     );
     const actions = [
       ['Проверить платёж', '#/ops'],

@@ -31,7 +31,8 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
 <script src="client.js"></script>
 <script>
 if (location.protocol === 'http:' || location.protocol === 'https:') {
-  if ('serviceWorker' in navigator) {
+  // В рамке на странице продукта офлайн-кеш не нужен: он сразу скачивал все экраны прототипа.
+  if ('serviceWorker' in navigator && window.top === window.self) {
     navigator.serviceWorker.register('../sw.js').catch(function () {});
   }
 }

@@ -43,6 +43,20 @@
     }
   }
 
+  // Приложение загружаем, когда до него почти долистали: раньше оно отбирало канал у фильма.
+  // loading="lazy" не подходит: на медленной сети Chrome начинает грузить за 2500 px.
+  const app = document.getElementById('app-frame');
+  if (app) {
+    const open = function () { app.src = app.dataset.src; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        open();
+      }, { rootMargin: '300px' }).observe(app);
+    } else open();
+  }
+
   const cta = document.getElementById('meet-cta');
   if (cta) {
     cta.addEventListener('click', function () {
