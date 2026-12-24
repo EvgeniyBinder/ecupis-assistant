@@ -20,6 +20,7 @@
   var SINGLE_LIMIT_S = 2;   // или одно длинное ожидание
   var SEEK_GRACE_S = 1;     // ожидание в пределах 1 с после seeking — от перемотки
   var EXPECTED_LIMIT_S = 3; // старт или перемотка дольше 3 с — тоже медленная сеть
+  var HANG_LIMITS_S = [8, 12, 20]; // нет данных столько секунд — переподключаемся
   var SMALL_SCREEN_PX = 500; // телефон: 720p там неотличимо, а трафика втрое меньше
 
   function isSlowConnection(connection) {
@@ -77,12 +78,23 @@
     };
   }
 
+  /*
+   * Соединение зависло: зритель ждёт показа, кадров впереди нет, и новых данных нет дольше
+   * лимита. На медленной, но живой сети данные понемногу идут, и счётчик обнуляется.
+   * Лимит растёт с каждой попыткой, попыток не больше трёх подряд.
+   */
+  function shouldReconnect(state) {
+    return !!state.wantsPlay && state.readyState < 3 && state.attempts < HANG_LIMITS_S.length &&
+      state.sinceData >= HANG_LIMITS_S[state.attempts];
+  }
+
   var api = {
     QUALITY_KEY: QUALITY_KEY,
     isSlowConnection: isSlowConnection,
     chooseInitialQuality: chooseInitialQuality,
     shouldCountWait: shouldCountWait,
-    stallVerdict: stallVerdict
+    stallVerdict: stallVerdict,
+    shouldReconnect: shouldReconnect
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
@@ -112,7 +124,10 @@
       manual: false,      // качество выбрал зритель (сейчас или в прошлый раз)
       autoSwitched: false,
       waitingTotal: 0,
-      switchAt: null
+      switchAt: null,
+      lastDataAt: 0,      // когда в последний раз пришли данные или началось ожидание
+      reconnects: 0,      // попыток подряд без показа
+      reconnectsTotal: 0
     };
     var clock = function () { return performance.now() / 1000; };
     var elapsed = function () { return state.started ? Math.round((clock() - state.startAt) * 100) / 100 : null; };
@@ -146,19 +161,31 @@
       });
     }
 
+    function wantsPlay() {
+      return (!video.paused && !video.ended) || !!(state.resume && state.resume.playing);
+    }
+
+    /** Запомнить место и состояние перед video.load(). */
+    function keepPlace() {
+      // Прошлая версия могла ещё не загрузиться: тогда её цель важнее нулевой позиции.
+      var playing = wantsPlay(); // «Пуск» могли нажать уже после начала загрузки
+      state.resume = state.resume || {
+        time: video.currentTime || 0,
+        tracks: Array.prototype.map.call(video.textTracks, function (track) { return track.mode; })
+      };
+      state.resume.playing = playing;
+      state.switching = true;
+      state.pending = null;
+      state.lastDataAt = clock();
+    }
+
     /** Смена <source> с сохранением позиции, состояния воспроизведения и субтитров. */
     function setQuality(quality, reason) {
       if (quality !== 'hd' && quality !== 'light') return;
       if (quality === state.quality && reason !== 'initial') return;
-      // Прошлая версия могла ещё не загрузиться: тогда её цель важнее нулевой позиции плеера.
-      state.resume = state.resume || {
-        time: video.currentTime || 0,
-        playing: !video.paused && !video.ended,
-        tracks: Array.prototype.map.call(video.textTracks, function (track) { return track.mode; })
-      };
+      keepPlace();
       state.quality = quality;
-      state.switching = true;
-      state.pending = null;
+      state.reconnects = 0;
       state.waits = []; // паузы прошлой версии не должны тут же вернуть лёгкую
       state.qualitySource = reason;
       if (reason === 'auto') {
@@ -172,6 +199,27 @@
       source.setAttribute('src', sources[quality]);
       video.load();
     }
+
+    /** Тот же файл новым запросом: метка в адресе обходит зависшее соединение и кэш. */
+    function reconnect() {
+      keepPlace();
+      state.reconnects += 1;
+      state.reconnectsTotal += 1;
+      source.setAttribute('src', sources[state.quality] + '?r=' + state.reconnectsTotal);
+      video.load();
+    }
+
+    ['progress', 'loadedmetadata', 'play', 'waiting', 'seeking'].forEach(function (name) {
+      video.addEventListener(name, function () { state.lastDataAt = clock(); });
+    });
+    setInterval(function () {
+      if (shouldReconnect({
+        wantsPlay: wantsPlay(),
+        readyState: video.readyState,
+        sinceData: clock() - state.lastDataAt,
+        attempts: state.reconnects
+      })) reconnect();
+    }, 1000);
 
     video.addEventListener('loadedmetadata', function () {
       var resume = state.resume;
@@ -253,6 +301,7 @@
         state.startAt = clock();
       }
       state.switching = false;
+      state.reconnects = 0;
       closeWait();
       check();
     });
@@ -284,6 +333,7 @@
         waits: state.waits.concat(state.pending || []),
         switchAt: state.switchAt,
         autoSwitched: state.autoSwitched,
+        reconnects: state.reconnectsTotal,
         currentTime: video.currentTime,
         paused: video.paused
       };
